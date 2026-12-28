@@ -155,7 +155,7 @@ The other agents work in the same way, with a different folder:
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
 
-Once you have seen that the skill works, you can delete the folder you downloaded (`says-who-main`, or `says-who` if you used the terminal), but not the one inside `skills`.
+Once you have seen that the skill works, you can delete the folder you downloaded: `says-who-main`, or the `says-who` folder at the top of your project if you used the terminal. Leave the copy in the skills folder of your agent.
 
 **Then** open a new chat in that project and ask:
 
@@ -163,7 +163,7 @@ Once you have seen that the skill works, you can delete the folder you downloade
 
 **What it needs.** Web access to look for sources, and Python 3, which is free, to run the small program. Without the web it still does the calculations and marks the rest as not checked. Without Python the agent does that part by hand.
 
-**What happens to your skill.** Says Who edits it directly. If the folder is managed with Git, a program that keeps the versions of your files you ask it to save, it can rely on that to undo the changes. Otherwise the agent is told to keep a copy of the original and tell you where it is. If the skill matters to you, copy its folder yourself before you start.
+**What happens to your skill.** Says Who edits it directly. If the folder is managed with Git, a program that keeps the versions of your files you ask it to save, and everything is saved there, it can rely on that to undo the changes. Otherwise the agent is told to keep a copy of the original and tell you where it is. If the skill matters to you, copy its folder yourself before you start.
 
 **What it costs.** Agents count what they read and write in *tokens*, which are pieces of words, and your plan or your bill depends on how many you use. The example took about 94,000 of them, against 22,000 for the simple request, without counting the text it read again at each step, which costs much less. At pay-as-you-go prices, everything included, that was about 1.30 dollars against 0.30. With a subscription you pay nothing more as long as you stay within its limits. A longer skill costs more, so keep it for skills that decide something, not for one that renames files.
 
