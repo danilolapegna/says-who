@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="Formato: Agent Skills" src="https://img.shields.io/badge/formato-Agent%20Skills-7a5f1c?labelColor=17191e">
-  <img alt="Funziona con Claude Code, Codex, OpenCode" src="https://img.shields.io/badge/funziona%20con-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-7a5f1c?labelColor=17191e">
+  <img alt="Compatibile con Claude Code, Codex, OpenCode" src="https://img.shields.io/badge/compatibile%20con-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-7a5f1c?labelColor=17191e">
   <img alt="Licenza: MIT" src="https://img.shields.io/badge/licenza-MIT-7a5f1c?labelColor=17191e">
 </p>
 
@@ -48,7 +48,7 @@ Questi due casi spiegano perché ho fatto questa skill, non dimostrano che funzi
 
 **Una skill può essere coerente e sbagliata.** Molti strumenti migliorano le skill cercando contraddizioni, istruzioni vaghe e passaggi mancanti. È un lavoro utile, ma questo problema non lo vede. Lo scrivono anche gli autori di uno di questi strumenti, SkillAxe, parlando dei suoi limiti: una skill può insegnare una strategia sbagliata alla radice e restare comunque coerente con sé stessa ([SkillAxe, 2026](https://arxiv.org/abs/2606.10546)).
 
-**In una skill, una regola sbagliata fa più danni che in una chat.** In una chat leggi la risposta e puoi obiettare. Una skill invece viene applicata tutte le volte, da un agente che la considera un'istruzione. In SkillsBench, uno studio su 87 compiti, le skill preparate da persone hanno alzato di 18-25 punti la percentuale di riuscita di tre agenti. Quelle che i modelli si erano scritti da soli l'hanno abbassata di 8-12 punti: era meglio non averne nessuna. Gli autori indicano tre cause: alcune di quelle skill non venivano mai aperte, scriverle toglieva tempo al compito, e quelle usate trasformavano in certezze delle ipotesi sbagliate. In un compito la skill dava per certo che le misure fossero in millimetri. L'agente ci ha creduto, e il risultato è uscito sbagliato di circa mille volte, con tutti gli altri passaggi corretti ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
+**In una skill, una regola sbagliata fa più danni che in una chat.** In una chat leggi la risposta e puoi obiettare. Una skill invece viene applicata tutte le volte, da un agente che la considera un'istruzione. In SkillsBench, uno studio su 87 compiti, le skill preparate da persone hanno alzato di 18-25 punti la percentuale di riuscita di tre agenti. Quelle che i modelli si erano scritti da soli l'hanno abbassata di 8-12 punti: era meglio non averne nessuna. Gli autori indicano tre cause: alcune di quelle skill non venivano mai aperte, scriverle toglieva tempo al compito, e quelle usate fissavano delle ipotesi sbagliate, su cui poi l'agente si basava ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
 
 ## Come funziona
 
@@ -60,7 +60,7 @@ Questi due casi spiegano perché ho fatto questa skill, non dimostrano che funzi
 2. **Per ognuna chiede: chi lo dice?** Una fonte, i tuoi dati, una scelta di qualcuno, oppure nessuno. Le scelte non si toccano: se nel tuo sondaggio vuoi al massimo otto domande, decidi tu.
 3. **Cerca i dati che potrebbero smentirla.** Non una conferma, perché per quasi ogni regola esiste una pagina web che la ripete. Prima vengono i tuoi dati, poi un calcolo, poi gli studi originali e la documentazione ufficiale. Se l'agente ha potuto leggere solo il riassunto, la tabella lo dice.
 4. **Dà un verdetto.** Confermata, sbagliata, dipende, nessun dato, scelta o non controllata.
-5. **Cambia il meno possibile.** Se un numero fisso dipende da qualcosa, diventa una formula, una condizione o una domanda. Poi il programma elenca le righe cambiate che contengono un numero nuovo, perché anche una correzione può portarsi dietro un'ipotesi.
+5. **Cambia il meno possibile.** Se un numero fisso dipende da qualcosa, diventa una formula, una condizione o una domanda. Poi il programma elenca le righe cambiate che contengono un numero nuovo (nei file di testo, non nei programmi), perché anche una correzione può portarsi dietro un'ipotesi.
 6. **Cerca un caso in cui la regola vecchia e la nuova danno risposte diverse,** e guarda quale ha ragione. Se un caso così non esiste, la correzione non serve a niente e viene annullata.
 7. **Lascia la tabella insieme alla skill:** chi la aprirà fra sei mesi potrà vedere da dove viene ogni regola e quando è stata controllata.
 
@@ -80,11 +80,11 @@ Sembra buonsenso: se non riesci a dimostrare che una cosa funziona, la togli. So
 
 Il passo 5 confronta gli appuntamenti salvati con le prenotazioni perse per colpa dell'acconto.
 
-La tabella che ha lasciato ha 21 righe: 3 regole o esempi sbagliati, 3 che dipendono da qualcosa, 5 confermate, 7 per cui non ha trovato dati solidi in un senso o nell'altro, 2 scelte e 1 non controllata. Delle 7 senza dati, cinque ora sono segnate come ipotesi anche nella skill. Le altre due, l'orario preciso dei promemoria e una frase sulle cure urgenti, dovevano esserlo e invece si trovano solo nella tabella. Ecco cinque righe:
+La tabella che ha lasciato ha 21 righe: 3 regole o esempi sbagliati, 3 che dipendono da qualcosa, 5 confermate, 7 per cui non ha trovato dati solidi in un senso o nell'altro, 2 scelte e 1 non controllata. Delle 7 senza dati, cinque ora sono segnate come ipotesi anche nella skill. Dovevano esserlo anche le altre due: la frase sulle cure urgenti è stata soltanto ammorbidita, e l'orario preciso dei promemoria è rimasto com'era, con una nota nella tabella. Ecco cinque righe:
 
 | La skill diceva | Verdetto | Che cosa è venuto fuori |
 |---|---|---|
-| Come ultima risorsa, si possono prenotare due clienti alla stessa ora se gli appuntamenti durano al massimo 20 minuti | Sbagliata | Se il 15% dei clienti non si presenta, il 72% delle volte arrivano tutti e due, e uno aspetta 20 minuti. La skill stessa ne ammette al massimo 15 |
+| Come ultima risorsa, si possono prenotare due clienti alla stessa ora se gli appuntamenti durano al massimo 20 minuti | Sbagliata | Se il 15% dei clienti non si presenta, il 72% delle volte arrivano tutti e due, e uno aspetta 20 minuti. La skill stessa dice di smettere se un'attesa supera i 15 minuti due volte in un mese |
 | Dal 5% di appuntamenti persi, far pagare una penale | Dipende | In uno [studio che estraeva a sorte chi rischiava la multa](https://pmc.ncbi.nlm.nih.gov/articles/PMC5988103/), in un ambulatorio dove le assenze erano già al 5%, 34 euro non hanno cambiato niente. Altri studi danno risultati diversi. La tabella non dice che solo una multa su cinque è stata pagata |
 | I promemoria riducono le assenze da un quarto a un terzo | Confermata | Due rassegne di studi hanno trovato il [25%](https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/) e il [34%](https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/) |
 | I clienti nuovi non prenotano con più di 6 settimane di anticipo | Nessun dato | Le attese lunghe si accompagnano a più assenze, ma niente indica proprio sei settimane. Ora è segnata come ipotesi |
@@ -115,7 +115,7 @@ Il giudice ha preferito il risultato con Says Who per le prime due righe, che er
 
 Il giudice ha provato anche a riaprire cinque delle fonti. Quattro dicevano ciò che la tabella riporta, la quinta non si è aperta.
 
-Sull'effetto dei promemoria, la richiesta semplice si è chiusa così: il dato "corrisponde a ciò che so delle ricerche, ma non l'ho controllato". Says Who nasce per evitare risposte come questa.
+Sull'effetto dei promemoria, la richiesta semplice ha risposto che il dato "corrisponde a ciò che so delle ricerche, ma non l'ho controllato". Says Who nasce per evitare risposte come questa.
 
 [Le risposte delle due chat, il rapporto completo del giudice e la lista dei controlli](examples/appointment-no-shows/comparison) sono nell'esempio, come sono usciti, in inglese.
 
@@ -155,13 +155,15 @@ Con gli altri agenti cambia solo la cartella:
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
 
+La cartella `says-who` che hai scaricato dopo si può cancellare.
+
 **Poi** apri una chat nuova in quel progetto e chiedi:
 
 > Usa says-who sulla mia skill appointment-no-shows.
 
 **Che cosa serve.** L'accesso al web per cercare le fonti e Python 3, che è gratuito, per far girare il piccolo programma. Senza web la skill fa comunque i calcoli e segna il resto come "non controllato". Senza Python, quella parte l'agente la fa a mano. Le istruzioni sono in inglese, ma l'agente ti risponde nella lingua in cui gli scrivi.
 
-**Che cosa succede alla tua skill.** Says Who la modifica direttamente. Se la cartella è gestita con Git, per annullare le modifiche si affida a quello. Altrimenti l'agente ha l'istruzione di conservare una copia dell'originale e di dirti dov'è. Se a quella skill tieni, copiane tu la cartella prima di cominciare.
+**Che cosa succede alla tua skill.** Says Who la modifica direttamente. Se la cartella è gestita con Git, un programma che conserva tutte le versioni dei file, per annullare le modifiche può affidarsi a quello. Altrimenti l'agente ha l'istruzione di conservare una copia dell'originale e di dirti dov'è. Se a quella skill tieni, copiane tu la cartella prima di cominciare.
 
 **Quanto costa.** Gli agenti contano ciò che leggono e scrivono in *token*, cioè pezzi di parole, e il tuo abbonamento o la tua spesa dipendono da quanti ne usi. L'esempio ne ha consumati circa 94.000, contro i 22.000 della richiesta semplice, senza contare il testo riletto a ogni passaggio, che costa molto meno. Per chi paga a consumo sono circa 1,30 dollari contro 0,30, tutto compreso. Con un abbonamento non paghi niente in più, finché resti nei suoi limiti. Una skill più lunga costa di più, quindi conviene usarla sulle skill che decidono qualcosa, non su una che rinomina dei file.
 

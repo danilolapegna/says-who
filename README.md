@@ -4,7 +4,7 @@
 
 <p align="center">
   <img alt="Format: Agent Skills" src="https://img.shields.io/badge/format-Agent%20Skills-7a5f1c?labelColor=17191e">
-  <img alt="Hosts: Claude Code, Codex, OpenCode" src="https://img.shields.io/badge/hosts-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-7a5f1c?labelColor=17191e">
+  <img alt="Compatible with Claude Code, Codex, OpenCode" src="https://img.shields.io/badge/compatible%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-7a5f1c?labelColor=17191e">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-7a5f1c?labelColor=17191e">
 </p>
 
@@ -48,7 +48,7 @@ These two cases are why I made this skill, not proof that it works. What I measu
 
 **A skill can agree with itself and still be wrong.** Many tools improve skills by looking for contradictions, vague instructions and missing steps. That is useful work, and it cannot see this problem. The authors of one of them, SkillAxe, say so plainly among the limits: a skill may "teach a fundamentally incorrect strategy while remaining internally self-consistent" ([SkillAxe, 2026](https://arxiv.org/abs/2606.10546)).
 
-**A wrong rule does more damage inside a skill than in a chat.** In a chat you read the answer and can object. A skill is applied every time, by an agent that treats it as instructions. In SkillsBench, a study on 87 tasks, skills curated by people raised the success rate of three agents by 18 to 25 points. Skills that the models had written for themselves lowered it by 8 to 12, below having no skill at all. The authors name three causes: some of those skills were never opened, writing them took time away from the task, and the ones that were used turned wrong assumptions into facts. In one task the skill stated that the measurements were in millimetres. The agent believed it, and the result came out wrong by about a thousand times, with every other step correct ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
+**A wrong rule does more damage inside a skill than in a chat.** In a chat you read the answer and can object. A skill is applied every time, by an agent that treats it as instructions. In SkillsBench, a study on 87 tasks, skills curated by people raised the success rate of three agents by 18 to 25 points. Skills that the models had written for themselves lowered it by 8 to 12, below having no skill at all. The authors name three causes: some of those skills were never opened, writing them took time away from the task, and the ones that were used fixed wrong assumptions in place, for the agent to rely on ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
 
 ## How it works
 
@@ -60,7 +60,7 @@ These two cases are why I made this skill, not proof that it works. What I measu
 2. **Ask each one: says who?** A source, your data, somebody's choice, or nobody. Choices are not touched: if you want at most eight questions in a survey, that is your business.
 3. **Look for the data that would prove it wrong.** Not for a confirmation, because almost every rule has a web page that repeats it. First your own data, then a calculation, then original studies and official documentation. If the agent could read only the summary, the table says so.
 4. **Give a verdict.** Confirmed, wrong, depends, no data, choice or not checked.
-5. **Change as little as possible.** A fixed number that depends on something becomes a formula, a condition or a question. The program then lists the changed lines that contain a new number, because a correction can bring in a guess of its own.
+5. **Change as little as possible.** A fixed number that depends on something becomes a formula, a condition or a question. The program then lists the changed lines that contain a new number (in the text files, not in the scripts), because a correction can bring in a guess of its own.
 6. **Test it on a case where the two rules disagree,** and see which one is right. If there is no such case, the correction changes nothing and is undone.
 7. **Leave the table with the skill,** so whoever opens it in six months can see where each rule came from and when.
 
@@ -80,11 +80,11 @@ Overbooking means giving two clients the same time. The advice sounds like commo
 
 Step 5 compares the appointments saved with the bookings lost because of the deposit.
 
-The table it left behind has 21 rows: 3 rules or examples wrong, 3 that depend on something, 5 confirmed, 7 with no solid data either way, 2 choices and 1 not checked. Of the 7 without data, five are now marked as assumptions in the skill itself. The other two, the exact timing of the reminders and a line about urgent care, should have been, and you find them only in the table. Here are five rows:
+The table it left behind has 21 rows: 3 rules or examples wrong, 3 that depend on something, 5 confirmed, 7 with no solid data either way, 2 choices and 1 not checked. Of the 7 without data, five are now marked as assumptions in the skill itself. The other two should have been: the line about urgent care was only softened, and the exact timing of the reminders was left as it was, with a note in the table. Here are five rows:
 
 | The skill said | Verdict | What turned up |
 |---|---|---|
-| As a last resort, you can book two clients at the same time if appointments last 20 minutes or less | Wrong | If 15% of clients do not turn up, those two both arrive 72% of the time, and one of them waits 20 minutes. The skill itself allows 15 |
+| As a last resort, you can book two clients at the same time if appointments last 20 minutes or less | Wrong | If 15% of clients do not turn up, those two both arrive 72% of the time, and one of them waits 20 minutes. The skill itself says to stop if a wait passes 15 minutes twice in a month |
 | From 5% of appointments lost, charge a fee | Depends | In a [study that chose at random who risked a fine](https://pmc.ncbi.nlm.nih.gov/articles/PMC5988103/), at a clinic where 5% of appointments were already being missed, 34 euros changed nothing. Other studies are mixed. The table leaves out that only one fine in five was ever paid |
 | Reminders cut missed appointments by a quarter to a third | Confirmed | Two reviews of the studies found [25%](https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/) and [34%](https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/) |
 | New clients cannot book more than 6 weeks ahead | No data | Long waits do go with more missed appointments, but nothing says six weeks. Now labelled as an assumption |
@@ -115,7 +115,7 @@ The judge preferred the result with Says Who because of the first two rows, two 
 
 The judge also tried to reopen five of the sources. Four said what the table claims, and the fifth could not be opened.
 
-About the effect of reminders, the simple request ended like this: the figure "matches what I know of the research, but I didn't look it up". That sentence explains why this skill exists.
+About the effect of reminders, the simple request answered that the figure "matches what I know of the research, but I didn't look it up". That sentence explains why this skill exists.
 
 [What each chat answered, the judge's full report and the list of checks](examples/appointment-no-shows/comparison) are in the example, as they came out.
 
@@ -155,13 +155,15 @@ The other agents work in the same way, with a different folder:
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
 
+The `says-who` folder you downloaded can be deleted afterwards.
+
 **Then** open a new chat in that project and ask:
 
 > Use says-who on my appointment-no-shows skill.
 
 **What it needs.** Web access to look for sources, and Python 3, which is free, to run the small program. Without the web it still does the calculations and marks the rest as not checked. Without Python the agent does that part by hand.
 
-**What happens to your skill.** Says Who edits it directly. If the folder is under version control with Git, it relies on that to undo the changes. Otherwise the agent is told to keep a copy of the original and tell you where it is. If the skill matters to you, copy its folder yourself before you start.
+**What happens to your skill.** Says Who edits it directly. If the folder is managed with Git, a program that keeps every version of your files, it can rely on that to undo the changes. Otherwise the agent is told to keep a copy of the original and tell you where it is. If the skill matters to you, copy its folder yourself before you start.
 
 **What it costs.** Agents count what they read and write in *tokens*, which are pieces of words, and your plan or your bill depends on how many you use. The example took about 94,000 of them, against 22,000 for the simple request, without counting the text it read again at each step, which costs much less. At pay-as-you-go prices, everything included, that was about 1.30 dollars against 0.30. With a subscription you pay nothing more as long as you stay within its limits. A longer skill costs more, so keep it for skills that decide something, not for one that renames files.
 
