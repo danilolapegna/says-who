@@ -51,9 +51,12 @@ HOW = re.compile(r"\bhow to check\s*:\s*\S.{7,}", re.I)
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 
 
-def prose_lines(text):
-    """Yield (line number, line), skipping front matter, code blocks, headings and table rules."""
+def prose_lines(text, everything=False):
+    """Yield (line number, line), skipping front matter, code blocks, headings and table rules, or only blank lines."""
     lines = text.splitlines()
+    if everything:
+        yield from ((number, line.strip()) for number, line in enumerate(lines, 1) if line.strip())
+        return
     start = 0
     if lines and lines[0].strip() == "---":
         closing = [i for i, line in enumerate(lines[1:], 1) if line.strip() == "---"]
@@ -106,8 +109,9 @@ def numbers_in(line):
 
 
 def added_numbers(original, improved):
-    """Compare line by line, so "20 minutes" turned into "15 minutes" shows up even if "15 minutes" was elsewhere."""
-    old = {path: [line for _, line in prose_lines(path.read_text(encoding="utf-8"))]
+    """Compare line by line, so "20 minutes" turned into "15 minutes" shows up even if "15 minutes" was elsewhere.
+    Templates and headings count too: every line of the .md files is compared."""
+    old = {path: [line for _, line in prose_lines(path.read_text(encoding="utf-8"), everything=True)]
            for path in (sorted(original.rglob("*.md")) if original.is_dir() else [original])}
     kept = {line for lines in old.values() for line in lines}
     root = improved if improved.is_dir() else improved.parent
@@ -115,7 +119,7 @@ def added_numbers(original, improved):
         if path.name == "evidence.md":
             continue
         before = old.get(original / path.relative_to(root) if original.is_dir() else original, [])
-        after = list(prose_lines(path.read_text(encoding="utf-8")))
+        after = list(prose_lines(path.read_text(encoding="utf-8"), everything=True))
         for tag, i1, i2, j1, j2 in SequenceMatcher(None, before, [line for _, line in after], autojunk=False).get_opcodes():
             known = set().union(*(numbers_in(line) for line in before[i1:i2]))
             for number, line in after[j1:j2] if tag != "equal" else []:
