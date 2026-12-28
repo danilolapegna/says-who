@@ -48,7 +48,7 @@ These two cases are why I made this skill, not proof that it works. What I measu
 
 **A skill can agree with itself and still be wrong.** Many tools improve skills by looking for contradictions, vague instructions and missing steps. That is useful work, and it cannot see this problem. The authors of one of them, SkillAxe, say so plainly among the limits: a skill may "teach a fundamentally incorrect strategy while remaining internally self-consistent" ([SkillAxe, 2026](https://arxiv.org/abs/2606.10546)).
 
-**A wrong rule does more damage inside a skill than in a chat.** In a chat you read the answer and can object. A skill is applied every time, by an agent that treats it as instructions. In SkillsBench, a study on 87 tasks, skills curated by people raised the success rate of three agents by 18 to 25 points. Skills that the models had written for themselves lowered it by 8 to 12, below having no skill at all. The authors name three causes: some of those skills were never opened, writing them took time away from the task, and the ones that were used fixed wrong assumptions in place, for the agent to rely on ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
+**A wrong rule does more damage inside a skill than in a chat.** In a chat you read the answer and can object. A skill is applied every time, by an agent that treats it as instructions. In SkillsBench, a study on 87 tasks, skills curated by people raised the success rate of three agents by 18 to 25 percentage points. Skills that the models had written for themselves lowered it by 8 to 12, below having no skill at all. In the runs they read one by one, the authors found three causes: some of those skills were never opened, writing them took time away from the task, and the ones that were used locked in wrong assumptions, which the agent then relied on ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
 
 ## How it works
 
@@ -60,7 +60,7 @@ These two cases are why I made this skill, not proof that it works. What I measu
 2. **Ask each one: says who?** A source, your data, somebody's choice, or nobody. Choices are not touched: if you want at most eight questions in a survey, that is your business.
 3. **Look for the data that would prove it wrong.** Not for a confirmation, because almost every rule has a web page that repeats it. First your own data, then a calculation, then original studies and official documentation. If the agent could read only the summary, the table says so.
 4. **Give a verdict.** Confirmed, wrong, depends, no data, choice or not checked.
-5. **Change as little as possible.** A fixed number that depends on something becomes a formula, a condition or a question. The program then lists the changed lines that contain a new number (in the text files, not in the scripts), because a correction can bring in a guess of its own.
+5. **Change as little as possible.** A fixed number that depends on something becomes a formula, a condition or a question. The program then lists the changed lines that contain a new number (in the `.md` files, which are the pages of instructions), because a correction can bring in a guess of its own.
 6. **Test it on a case where the two rules disagree,** and see which one is right. If there is no such case, the correction changes nothing and is undone.
 7. **Leave the table with the skill,** so whoever opens it in six months can see where each rule came from and when.
 
@@ -155,7 +155,7 @@ The other agents work in the same way, with a different folder:
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
 
-The `says-who` folder you downloaded can be deleted afterwards.
+Once you have seen that the skill works, you can delete the folder you downloaded (`says-who-main`, or `says-who` if you used the terminal), but not the one inside `skills`.
 
 **Then** open a new chat in that project and ask:
 
@@ -163,7 +163,7 @@ The `says-who` folder you downloaded can be deleted afterwards.
 
 **What it needs.** Web access to look for sources, and Python 3, which is free, to run the small program. Without the web it still does the calculations and marks the rest as not checked. Without Python the agent does that part by hand.
 
-**What happens to your skill.** Says Who edits it directly. If the folder is managed with Git, a program that keeps every version of your files, it can rely on that to undo the changes. Otherwise the agent is told to keep a copy of the original and tell you where it is. If the skill matters to you, copy its folder yourself before you start.
+**What happens to your skill.** Says Who edits it directly. If the folder is managed with Git, a program that keeps the versions of your files you ask it to save, it can rely on that to undo the changes. Otherwise the agent is told to keep a copy of the original and tell you where it is. If the skill matters to you, copy its folder yourself before you start.
 
 **What it costs.** Agents count what they read and write in *tokens*, which are pieces of words, and your plan or your bill depends on how many you use. The example took about 94,000 of them, against 22,000 for the simple request, without counting the text it read again at each step, which costs much less. At pay-as-you-go prices, everything included, that was about 1.30 dollars against 0.30. With a subscription you pay nothing more as long as you stay within its limits. A longer skill costs more, so keep it for skills that decide something, not for one that renames files.
 

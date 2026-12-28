@@ -48,7 +48,7 @@ Questi due casi spiegano perché ho fatto questa skill, non dimostrano che funzi
 
 **Una skill può essere coerente e sbagliata.** Molti strumenti migliorano le skill cercando contraddizioni, istruzioni vaghe e passaggi mancanti. È un lavoro utile, ma questo problema non lo vede. Lo scrivono anche gli autori di uno di questi strumenti, SkillAxe, parlando dei suoi limiti: una skill può insegnare una strategia sbagliata alla radice e restare comunque coerente con sé stessa ([SkillAxe, 2026](https://arxiv.org/abs/2606.10546)).
 
-**In una skill, una regola sbagliata fa più danni che in una chat.** In una chat leggi la risposta e puoi obiettare. Una skill invece viene applicata tutte le volte, da un agente che la considera un'istruzione. In SkillsBench, uno studio su 87 compiti, le skill preparate da persone hanno alzato di 18-25 punti la percentuale di riuscita di tre agenti. Quelle che i modelli si erano scritti da soli l'hanno abbassata di 8-12 punti: era meglio non averne nessuna. Gli autori indicano tre cause: alcune di quelle skill non venivano mai aperte, scriverle toglieva tempo al compito, e quelle usate fissavano delle ipotesi sbagliate, su cui poi l'agente si basava ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
+**In una skill, una regola sbagliata fa più danni che in una chat.** In una chat leggi la risposta e puoi obiettare. Una skill invece viene applicata tutte le volte, da un agente che la considera un'istruzione. In SkillsBench, uno studio su 87 compiti, le skill preparate da persone hanno alzato di 18-25 punti la percentuale di riuscita di tre agenti. Quelle che i modelli si erano scritti da soli l'hanno abbassata di 8-12 punti: era meglio non averne nessuna. Nelle esecuzioni che hanno letto una per una, gli autori hanno trovato tre cause: alcune di quelle skill non venivano mai aperte, scriverle toglieva tempo al compito, e quelle usate fissavano delle ipotesi sbagliate, su cui poi l'agente si basava ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
 
 ## Come funziona
 
@@ -60,7 +60,7 @@ Questi due casi spiegano perché ho fatto questa skill, non dimostrano che funzi
 2. **Per ognuna chiede: chi lo dice?** Una fonte, i tuoi dati, una scelta di qualcuno, oppure nessuno. Le scelte non si toccano: se nel tuo sondaggio vuoi al massimo otto domande, decidi tu.
 3. **Cerca i dati che potrebbero smentirla.** Non una conferma, perché per quasi ogni regola esiste una pagina web che la ripete. Prima vengono i tuoi dati, poi un calcolo, poi gli studi originali e la documentazione ufficiale. Se l'agente ha potuto leggere solo il riassunto, la tabella lo dice.
 4. **Dà un verdetto.** Confermata, sbagliata, dipende, nessun dato, scelta o non controllata.
-5. **Cambia il meno possibile.** Se un numero fisso dipende da qualcosa, diventa una formula, una condizione o una domanda. Poi il programma elenca le righe cambiate che contengono un numero nuovo (nei file di testo, non nei programmi), perché anche una correzione può portarsi dietro un'ipotesi.
+5. **Cambia il meno possibile.** Se un numero fisso dipende da qualcosa, diventa una formula, una condizione o una domanda. Poi il programma elenca le righe cambiate che contengono un numero nuovo (nei file `.md`, cioè nelle pagine di istruzioni), perché anche una correzione può portarsi dietro un'ipotesi.
 6. **Cerca un caso in cui la regola vecchia e la nuova danno risposte diverse,** e guarda quale ha ragione. Se un caso così non esiste, la correzione non serve a niente e viene annullata.
 7. **Lascia la tabella insieme alla skill:** chi la aprirà fra sei mesi potrà vedere da dove viene ogni regola e quando è stata controllata.
 
@@ -155,7 +155,7 @@ Con gli altri agenti cambia solo la cartella:
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
 
-La cartella `says-who` che hai scaricato dopo si può cancellare.
+Quando hai visto che la skill funziona, puoi cancellare la cartella scaricata (`says-who-main`, o `says-who` se hai usato il terminale), ma non quella dentro `skills`.
 
 **Poi** apri una chat nuova in quel progetto e chiedi:
 
@@ -163,7 +163,7 @@ La cartella `says-who` che hai scaricato dopo si può cancellare.
 
 **Che cosa serve.** L'accesso al web per cercare le fonti e Python 3, che è gratuito, per far girare il piccolo programma. Senza web la skill fa comunque i calcoli e segna il resto come "non controllato". Senza Python, quella parte l'agente la fa a mano. Le istruzioni sono in inglese, ma l'agente ti risponde nella lingua in cui gli scrivi.
 
-**Che cosa succede alla tua skill.** Says Who la modifica direttamente. Se la cartella è gestita con Git, un programma che conserva tutte le versioni dei file, per annullare le modifiche può affidarsi a quello. Altrimenti l'agente ha l'istruzione di conservare una copia dell'originale e di dirti dov'è. Se a quella skill tieni, copiane tu la cartella prima di cominciare.
+**Che cosa succede alla tua skill.** Says Who la modifica direttamente. Se la cartella è gestita con Git, un programma che conserva le versioni dei file che gli fai salvare, per annullare le modifiche può affidarsi a quello. Altrimenti l'agente ha l'istruzione di conservare una copia dell'originale e di dirti dov'è. Se a quella skill tieni, copiane tu la cartella prima di cominciare.
 
 **Quanto costa.** Gli agenti contano ciò che leggono e scrivono in *token*, cioè pezzi di parole, e il tuo abbonamento o la tua spesa dipendono da quanti ne usi. L'esempio ne ha consumati circa 94.000, contro i 22.000 della richiesta semplice, senza contare il testo riletto a ogni passaggio, che costa molto meno. Per chi paga a consumo sono circa 1,30 dollari contro 0,30, tutto compreso. Con un abbonamento non paghi niente in più, finché resti nei suoi limiti. Una skill più lunga costa di più, quindi conviene usarla sulle skill che decidono qualcosa, non su una che rinomina dei file.
 
