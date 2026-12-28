@@ -20,21 +20,27 @@ import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 
-NUMBER_WORDS = "two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|half|twice|double"
-SIGNALS = {
+NUMBER_WORDS = ("two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|half|twice|double|"
+                "due|tre|quattro|cinque|sei|sette|otto|nove|dieci|dodici|metà|doppio")
+SIGNALS = {  # English and Italian. In other languages only digits and symbols are found: read those skills line by line.
     "number": rf"\d|\b(?:{NUMBER_WORDS})\b",
     "limit": r"\b(?:at least|at most|minimum|maximum|more than|less than|fewer than|above|below|under|over|within|"
-             r"up to|enough|threshold)\b|[<>≤≥]",
-    "absolute": r"\b(?:always|never|only|every|all|none|must|cannot|guarantee\w*)\b",
+             r"up to|enough|threshold|almeno|al massimo|minimo|massimo|più di|meno di|sopra|sotto|oltre|entro|"
+             r"fino a|basta|bastano|soglia)\b|[<>≤≥]",
+    "absolute": r"\b(?:always|never|only|every|all|none|must|cannot|guarantee\w*|sempre|mai|solo|soltanto|ogni|"
+                r"tutt[ie]|nessun\w*|garanti\w*)\b",
     "cause": r"\b(?:because|since|therefore|so that|which means|leads? to|makes?|improves?|increases?|reduces?|"
-             r"works? better|works? best|represents?|proves?)\b",
-    "comparison": r"\b(?:more|less|fewer|better|worse|\w{3,}er)\b[^.;]{0,60}\bthan\b",
+             r"works? better|works? best|represents?|proves?|perché|poiché|quindi|significa|migliora|aumenta|riduce|"
+             r"funziona|dimostra)\b",
+    "comparison": r"\b(?:more|less|fewer|better|worse|\w{3,}er)\b[^.;]{0,60}\bthan\b|"
+                  r"\b(?:più|meno|meglio|peggio|maggiore|minore)\b[^.;]{0,60}\b(?:di|che|del|della|dei|delle|rispetto)\b",
     "authority": r"\b(?:best practices?|rule of thumb|studies|research|experts?|proven|well[- ]known|typically|usually|"
-                 r"generally|industry standard|most (?:people|teams|companies|users|customers))\b",
+                 r"generally|industry standard|most (?:people|teams|companies|users|customers)|buon[ae] pratic\w+|"
+                 r"studi|ricerche|esperti|di solito|in genere|generalmente)\b",
 }
 SIGNALS = {name: re.compile(pattern, re.I) for name, pattern in SIGNALS.items()}
-SOURCED = re.compile(r"https?://|\b10\.\d{4,}/|\barxiv\b|\bsources?\s*:", re.I)
-CHOICE = re.compile(r"\b(?:our choice|house rule|by choice|we chose|preference)\b", re.I)
+SOURCED = re.compile(r"https?://|\b10\.\d{4,}/|\barxiv\b|\b(?:sources?|fonti?|fonte)\s*:", re.I)
+CHOICE = re.compile(r"\b(?:our choice|house rule|by choice|we chose|preference|scelta nostra|scelta di|per scelta|preferenza)\b", re.I)
 
 COLUMNS = ["where", "rule", "if wrong", "verdict", "proof", "change"]
 VERDICTS = ["confirmed", "wrong", "depends", "no data", "choice", "not checked"]

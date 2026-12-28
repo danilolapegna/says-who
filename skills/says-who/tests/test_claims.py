@@ -26,6 +26,13 @@ class ListLines(unittest.TestCase):
             self.assertIn(f"SKILL.md:{line} ", out)
         self.assertNotIn("SKILL.md:5 ", out)
 
+    def test_reads_italian_too(self):
+        _, out = run("list", "# T\n- Fermati dopo quindici clic, al massimo.\n- Un premio grande è meglio di uno piccolo.\n"
+                             "- Buona pratica: scrivi presto.\n- Non rispondere mai di sera.\n- Saluta.\n")
+        for line in (2, 3, 4, 5):
+            self.assertIn(f"SKILL.md:{line} ", out)
+        self.assertNotIn("SKILL.md:6 ", out)
+
     def test_skips_front_matter_code_headings_and_step_numbers(self):
         _, out = run("list", "---\nversion: 3\n---\n## Step 2\n```\nx = 5\n```\n1. Greet the customer.\n")
         self.assertTrue(out.strip().startswith("0 lines"), out)

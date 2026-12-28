@@ -13,7 +13,7 @@ So do not judge the rules by reading them. Ask each one *says who?*, and look fo
 
 - Read the whole skill, with its references, templates and scripts.
 - Write in one sentence each: who uses it, what decision or output it produces, what a wrong result would cost.
-- Keep a copy of the original, so that everything can be undone. If the skill has uncommitted changes made by someone else, leave them intact and work around them.
+- Keep a copy of the original outside the skill folder, so that everything can be undone, and tell the user where it is. If the folder is under version control and has no pending changes, that is enough. If the skill has uncommitted changes made by someone else, leave them intact and work around them.
 
 ## 2. List the rules that decide something
 
@@ -21,7 +21,7 @@ So do not judge the rules by reading them. Ask each one *says who?*, and look fo
 python3 scripts/claims.py list <skill folder>
 ```
 
-Run it from the folder of this skill. It prints the lines with numbers, limits, absolutes, causes, comparisons and appeals to authority. Then read the skill again for the rules it cannot see: the order of the steps, what a template asks for and what it leaves out, what the text treats as obvious.
+Run it from the folder of this skill. It prints the lines with numbers, limits, absolutes, causes, comparisons and appeals to authority. It knows the English and Italian words for them: in another language it finds only digits and symbols, so go through the skill line by line. Then read the skill again for the rules it cannot see: the order of the steps, what a template asks for and what it leaves out, what the text treats as obvious.
 
 For each line ask: **if this were false, which decision would change?** None: leave it out. In a long skill start from the decisions and find the line that governs each one. Note every copy of the same rule, because checklists, examples and scripts often repeat it.
 
@@ -56,7 +56,7 @@ One good review often settles several rules. If serious sources disagree, the ve
 | `confirmed` | The evidence says this, in the same conditions | The rule stays, with source and date |
 | `wrong` | The evidence says something else | The rule changes |
 | `depends` | True in some conditions, or serious sources disagree | The constant becomes a formula, a condition or a question to the user |
-| `no data` | You looked and found nothing solid | The rule stays, labelled as an assumption, with a way to check it |
+| `no data` | You looked and found nothing solid | The rule stays, labelled as an assumption in the skill itself, with a way to check it |
 | `choice` | It is somebody's preference | Nothing |
 | `not checked` | You did not get to it | Nothing, but it is written down |
 
@@ -80,7 +80,7 @@ Every line it prints needs a row in the table or a label that says it is a choic
 
 ## 7. Hand over the evidence
 
-Save the table as `references/evidence.md` in the improved skill, with these columns, and add a line in its `SKILL.md` saying that the sources are there:
+Save the table as `references/evidence.md` in the improved skill, with these columns, and add a line in its `SKILL.md` saying that the sources are there. Whatever the language of the skill, keep in English the column names, the verdicts and the markers `calculation:` and `how to check:`, because the script looks for them:
 
 ```markdown
 | Where | Rule | If wrong | Verdict | Proof | Change |
