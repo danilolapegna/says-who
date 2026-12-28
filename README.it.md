@@ -14,15 +14,17 @@
 
 Se lavori con un agente AI come Claude Code, Codex o OpenCode, prima o poi gli darai delle *skill*: pagine di istruzioni che l'agente apre quando deve fare un certo lavoro, per esempio gestire la pubblicità, preparare un preventivo o leggere i risultati di un sondaggio. Sempre più spesso queste pagine le scrive un'altra AI, e di solito sono scritte bene. Il punto debole sono le regole che contengono: alcune hanno una fonte, altre sono soltanto ciò che il modello ricordava in quel momento. A leggerle, sembrano tutte uguali.
 
-Says Who ("chi lo dice?") è una skill che migliora le altre skill. Elenca le regole su cui una skill basa le sue decisioni, si chiede da dove viene ciascuna, cerca fuori i dati che potrebbero smentirla e corregge soltanto quelle che i dati smentiscono. Alla fine ricevi la skill migliorata e una tabella con la prova di ogni regola, così puoi controllare e, se serve, non essere d'accordo.
+Says Who ("chi lo dice?") è una skill che migliora le altre skill. Elenca le regole su cui una skill basa le sue decisioni, si chiede da dove viene ciascuna e cerca fuori i dati che potrebbero smentirla. Poi cambia ciò che le prove danno motivo di cambiare. Alla fine ricevi la skill migliorata e una tabella che per ogni regola riporta la prova, o dice che una prova non c'è. Così puoi controllare e, se serve, non essere d'accordo.
+
+Lavora sulle skill che hai già. Se non ne hai ancora nessuna, puoi [provarla su quella dell'esempio](#come-si-installa-e-si-prova).
 
 Says Who fa parte del mio lavoro di ricerca al [DL Frontier Lab](https://danilolapegna.com/lab).
 
-[English](README.md) · [Come si installa](#come-si-installa) · [Un esempio completo](examples/appointment-no-shows)
+[English](README.md) · [Come si installa e si prova](#come-si-installa-e-si-prova) · [Un esempio completo](examples/appointment-no-shows)
 
 ## Un numero sensato che scartava parole buone
 
-Una delle skill con cui lavoro gestisce gli annunci di alcuni libri su Amazon. Lì si paga ogni clic, quindi a un certo punto bisogna decidere quando una parola chiave non conviene più. La skill aveva la sua risposta: dopo 15 clic senza ordini, la parola si esclude. Sembrava una regola prudente, e aveva già superato due revisioni interne.
+Una delle skill con cui lavoro gestisce gli annunci di alcuni libri su Amazon. Si scelgono le parole che fanno comparire l'annuncio e si paga ogni clic, quindi a un certo punto bisogna decidere quando una parola non conviene più. La skill aveva la sua risposta: dopo 15 clic senza ordini, la parola si esclude. Sembrava una regola prudente, e due revisioni complete della skill l'avevano lasciata passare.
 
 Poi ho fatto il conto. Mettiamo che 6 clic su 100 portino a un ordine, che era il valore su cui stavo lavorando. Quante volte una parola del tutto buona resta senza nemmeno un ordine, solo per sfortuna?
 
@@ -32,15 +34,15 @@ Poi ho fatto il conto. Mettiamo che 6 clic su 100 portino a un ordine, che era i
 
 Con la regola dei 15 clic, una parola buona aveva il 40% di probabilità di essere scartata. A 50 clic la probabilità scende al 5%. Rileggere la skill non sarebbe servito a scoprirlo, perché la frase era scritta bene: era il numero a non essere mai stato verificato.
 
-Al suo posto oggi non c'è un altro numero scelto a occhio, ma una formula: *3 diviso il tasso di conversione*. In statistica è nota come [*rule of three*](https://en.wikipedia.org/wiki/Rule_of_three_(statistics)), "regola del tre", e dà 50 clic se compra il 6% di chi clicca, 30 se compra il 10%. Per arrivarci ho confrontato 29 fonti esterne con i dati delle mie campagne, e ho scoperto che anche altre regole della stessa skill non avevano nessuna fonte.
+Al suo posto oggi non c'è un altro numero scelto a occhio, ma una formula: 3 diviso il tasso di conversione, cioè la quota di clic che finisce in un ordine. Se compra il 6% di chi clicca, fa 3 ÷ 0,06, cioè 50 clic; se compra il 10%, ne bastano 30. In statistica si chiama [*rule of three*](https://en.wikipedia.org/wiki/Rule_of_three_(statistics)), "regola del tre".
 
-## Una regola giusta scaduta senza avvisare
+## Una regola giusta che nel frattempo è scaduta
 
-Un'altra skill spiega come usare i modelli AI sul cloud di Amazon tenendo i dati in Europa. Diceva di usare una sola regione e di vietare tutte le altre. A maggio 2026 era la scelta più prudente. A novembre i modelli più recenti si potevano raggiungere soltanto attraverso un profilo europeo, che distribuisce le richieste fra più regioni, e un'autorizzazione scritta come diceva la skill bloccava ogni chiamata.
+Un'altra skill spiega come usare i modelli AI sul cloud di Amazon tenendo i dati in Europa. Diceva all'agente di usare i centri dati di una sola area e di vietare tutti gli altri. A maggio 2026 era la scelta più prudente. A novembre i modelli più recenti si potevano usare soltanto attraverso un servizio europeo che distribuisce le richieste fra più aree, e a chi seguiva la skill ogni richiesta veniva rifiutata.
 
-Nella skill non era cambiata una virgola, e nessuno aveva ricevuto un avviso. Adesso accanto a quella regola ci sono la fonte, la data dell'ultimo controllo e quella del prossimo.
+Nella skill nessuno aveva toccato una virgola, e non era arrivato nessun avviso. Adesso accanto a quella regola ci sono la fonte, la data dell'ultimo controllo e quella del prossimo.
 
-Questi sono due casi capitati a me, non un esperimento: raccontano perché questa skill esiste. Le prove che ho fatto sono [più avanti](#che-cosa-ho-misurato).
+Questi due casi spiegano perché ho fatto questa skill, non dimostrano che funzioni. Le prove che ho fatto sono [più avanti](#che-cosa-ho-misurato).
 
 ## Perché il modello non se ne accorge da solo
 
@@ -48,99 +50,101 @@ Questi sono due casi capitati a me, non un esperimento: raccontano perché quest
 
 **Una skill può essere coerente e sbagliata.** Molti strumenti migliorano le skill cercando contraddizioni, istruzioni vaghe e passaggi mancanti. È un lavoro utile, ma questo problema non lo vede. Lo scrivono anche gli autori di uno di questi strumenti, SkillAxe, parlando dei suoi limiti: una skill può insegnare una strategia sbagliata alla radice e restare comunque coerente con sé stessa ([SkillAxe, 2026](https://arxiv.org/abs/2606.10546)).
 
-**In una skill, una regola sbagliata fa più danni che in una chat.** In una chat leggi la risposta e puoi obiettare. Una skill invece viene applicata tutte le volte, da un agente che la considera un'istruzione. In SkillsBench, uno studio su 87 compiti, le skill curate da persone hanno alzato la percentuale di riuscita di tre agenti di 18-25 punti; quelle che i modelli si erano scritti da soli l'hanno abbassata di 8-12 punti, cioè hanno fatto peggio di nessuna skill. Leggendo le singole esecuzioni, gli autori hanno trovato più cause, e una è proprio questa: le assunzioni sbagliate diventano i muri portanti del lavoro, "wrong assumptions become load-bearing" ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)). Un altro studio ha esaminato 125 casi in cui una skill aveva fatto fallire un compito: in 46 aveva portato l'agente a usare un metodo, un valore o una regola sbagliata ([Agent Skills Can Be Harmful, 2026](https://arxiv.org/abs/2608.11888)).
+**In una skill, una regola sbagliata fa più danni che in una chat.** In una chat leggi la risposta e puoi obiettare. Una skill invece viene applicata tutte le volte, da un agente che la considera un'istruzione. In SkillsBench, uno studio su 87 compiti, le skill curate da persone hanno alzato di 18-25 punti la percentuale di riuscita di tre agenti. Quelle che i modelli si erano scritti da soli l'hanno abbassata di 8-12 punti: era meglio non averne nessuna. Gli autori hanno trovato più cause, e una è proprio questa: se il modello parte da un'idea sbagliata e la scrive nella skill, tutto il lavoro finisce per poggiarci sopra ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
 
-**C'è però un limite a questo ragionamento, ed è bene conoscerlo.** Secondo un terzo studio, le skill aiutano soprattutto perché danno un buon procedimento, e solo di rado perché aggiungono conoscenze ([Demystifying Agent Skills, 2026](https://arxiv.org/abs/2608.14036)). Verificare ogni frase sarebbe quindi tempo sprecato. Says Who si concentra sulle regole che decidono qualcosa.
+**Verificare ogni frase, però, sarebbe tempo sprecato.** Secondo un altro studio, le skill aiutano soprattutto perché danno un buon procedimento, e solo di rado perché aggiungono conoscenze ([Demystifying Agent Skills, 2026](https://arxiv.org/abs/2608.14036)). Per questo Says Who guarda soltanto le regole che decidono qualcosa.
 
 ## Come funziona
 
 <p align="center">
-  <img src="assets/method-it.png" width="880" alt="Il percorso di una regola. 'Escludi una parola dopo 15 clic senza ordini' non ha una fonte, non ha dati e nessuno l'ha scelta. Con il 6% di conversione, una parola buona resta senza ordini per 15 clic il 40% delle volte. La correzione è 3 diviso la conversione, cioè 50 clic. Il caso che divide: a 20 clic la regola vecchia esclude una parola buona, la nuova la tiene.">
+  <img src="assets/method-it.png" width="880" alt="Il percorso di una regola. 'Escludi una parola dopo 15 clic senza ordini' non ha una fonte, non ha dati e nessuno l'ha scelta. Con il 6% di conversione, una parola buona resta senza ordini per 15 clic il 40% delle volte. La correzione è 3 diviso la conversione, cioè 50 clic. Il caso che decide: a 20 clic la regola vecchia esclude una parola buona, la nuova la tiene.">
 </p>
 
 1. **Elenca le regole che decidono qualcosa.** Un piccolo programma trova le righe con numeri, limiti, "sempre", "meglio di", "buona pratica". Poi l'agente rilegge la skill e cerca le regole scritte senza parole di questo tipo. Se una regola può essere falsa senza che cambi nessuna decisione, viene lasciata fuori.
 2. **Per ognuna chiede: chi lo dice?** Una regola può venire da una fonte, dai tuoi dati, da una scelta di qualcuno, oppure da nessuna parte. Le scelte non si toccano: se nel tuo sondaggio vuoi al massimo otto domande, sono affari tuoi.
 3. **Cerca i dati che potrebbero smentirla.** Non una conferma, perché per quasi ogni regola esiste una pagina web che la ripete. Prima vengono i tuoi dati, poi un calcolo, poi gli studi originali e la documentazione ufficiale, aperti e letti.
 4. **Dà un verdetto.** Confermata, sbagliata, dipende, nessun dato, scelta, non controllata. L'ultimo è importante: ciò che non è stato controllato viene scritto.
-5. **Cambia il meno possibile.** Se un numero fisso dipende da qualcosa, diventa una formula, una condizione o una domanda. Ciò che era giusto resta com'era. Un numero senza fonte non viene mai sostituito con un altro numero senza fonte.
-6. **Mette alla prova la correzione.** L'agente costruisce un caso in cui la regola vecchia e quella nuova danno risposte diverse, e stabilisce quale delle due ha ragione con qualcosa che non dipende da nessuna delle due. Se un caso così non esiste, la correzione non serve a niente e viene annullata.
+5. **Cambia il meno possibile.** Se un numero fisso dipende da qualcosa, diventa una formula, una condizione o una domanda. Ciò che era giusto resta com'era. L'agente ha l'istruzione di non sostituire mai un numero senza fonte con un altro numero senza fonte, e un comando del programma elenca tutti i numeri che la correzione ha introdotto, così puoi controllare anche tu.
+6. **Cerca un caso in cui le due regole danno risposte diverse.** Lì si vede quale ha ragione, e a stabilirlo è qualcosa che non dipende da nessuna delle due. Se un caso così non esiste, la correzione non serve a niente e viene annullata.
 7. **Consegna le prove.** La tabella resta insieme alla skill: chi la aprirà fra sei mesi potrà vedere da dove viene ogni regola e quando è stata controllata.
 
 C'è anche una prova veloce che puoi fare da te, su qualunque regola. Raddoppia il numero, oppure dimezzalo, e rileggi la frase: "escludi dopo 30 clic", "escludi dopo 7". Se ti sembra altrettanto sensata, a convincerti era la frase, non il dato.
 
 ## Un esempio completo
 
-Volevo provarla su qualcosa che non avessi preparato io. Ho chiesto quindi a un modello di scrivere una skill a memoria, senza accesso al web: come può una piccola attività, per esempio un parrucchiere o un fisioterapista, ridurre gli appuntamenti mancati. Il risultato era buono: prudente, pratico, con tanto di formula per capire se un cambiamento aveva funzionato. Non ci ho messo dentro nessun errore. Poi l'ho data a Says Who, in una sessione nuova che non ne sapeva niente.
+Volevo provarla su qualcosa che non avessi preparato io. Ho chiesto quindi a un modello di scrivere una skill a memoria, senza accesso al web: come può una piccola attività, per esempio un parrucchiere o un fisioterapista, ridurre gli appuntamenti mancati. Il risultato era buono: prudente, pratico, con tanto di formula per capire se un cambiamento aveva funzionato. Non ci ho messo dentro nessun errore. Poi l'ho data a Says Who, in una chat nuova che non ne sapeva niente.
 
 Ha trovato dei consigli che non reggevano. Questo era il peggiore (la skill è in inglese, qui la traduco):
 
-> **Prima:** "Concedi ad acconti e doppie prenotazioni altre 8 settimane, poi toglili se non hanno ancora dimostrato di funzionare."
+> **Prima:** "Se il risultato non è chiaro, tieni i promemoria, che costano poco. Concedi ad acconti e doppie prenotazioni altre 8 settimane, poi toglili se non hanno ancora dimostrato di funzionare."
 
-Sembra buonsenso: se non riesci a dimostrare che una cosa funziona, la togli. Solo che la skill fa la verifica su 200 appuntamenti, e sono troppo pochi. Mettiamo che si perda un appuntamento su dieci e che chiedere un acconto riduca davvero le assenze del 30%: la verifica non se ne accorge l'85% delle volte. Anche con il doppio degli appuntamenti non se ne accorge il 72% delle volte, quindi chi segue la skill, il più delle volte, toglie un acconto che stava funzionando.
+Sembra buonsenso: se non riesci a dimostrare che una cosa funziona, la togli. Solo che la skill confronta 200 appuntamenti prima del cambiamento e 200 dopo, e sono troppo pochi. Mettiamo che se ne perda uno su dieci, e che chiedere un acconto riduca davvero le perdite del 30%. L'85% delle volte la verifica non si accorge del miglioramento. Con il doppio degli appuntamenti non se ne accorge comunque il 72% delle volte. Chi si trova in questa situazione e segue la skill, quindi, di solito toglie un acconto che stava funzionando.
 
-> **Dopo:** "Un risultato incerto non dimostra che la misura non funziona [...] Tieni gli acconti solo finché il confronto del passo 5 è a loro favore."
+> **Dopo:** "Un risultato incerto non dimostra che la misura non funziona: [...] Tieni i promemoria, che costano poco. Tieni gli acconti solo finché il confronto del passo 5 è a loro favore."
 
-Queste sono cinque delle 21 righe della tabella che ha lasciato, una per ogni tipo di risposta:
+Il passo 5 confronta gli appuntamenti salvati con le prenotazioni perse per colpa dell'acconto.
+
+La tabella che ha lasciato ha 21 righe: 3 regole sbagliate, 3 che dipendono da qualcosa, 5 confermate, 7 per cui non ha trovato dati solidi in un senso o nell'altro, 2 scelte e 1 non controllata. Eccone cinque:
 
 | La skill diceva | Verdetto | Che cosa è venuto fuori |
 |---|---|---|
-| Con appuntamenti da 20 minuti si può prenotare due persone alla stessa ora | Sbagliata | Se manca il 15% dei clienti, il 72% delle volte si presentano tutti e due, e uno aspetta 20 minuti |
-| Dal 5% di appuntamenti persi, far pagare una penale | Dipende | In uno [studio con assegnazione casuale](https://pmc.ncbi.nlm.nih.gov/articles/PMC5988103/) su 6.746 appuntamenti, una multa di 34 euro non ha cambiato niente. Altri studi danno risultati diversi |
+| Come ultima risorsa, con appuntamenti da 20 minuti o meno, si possono prenotare due persone alla stessa ora | Sbagliata | Se manca il 15% dei clienti, il 72% delle volte si presentano tutti e due, e uno aspetta 20 minuti. La skill stessa ne ammette al massimo 15 |
+| Dal 5% di appuntamenti persi, far pagare una penale | Dipende | In uno [studio con assegnazione casuale](https://pmc.ncbi.nlm.nih.gov/articles/PMC5988103/), in un ambulatorio dove le assenze erano già al 5%, una multa di 34 euro non ha cambiato niente. Altri studi danno risultati diversi |
 | I promemoria riducono le assenze da un quarto a un terzo | Confermata | Due rassegne di studi hanno trovato il [25%](https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/) e il [34%](https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/) |
-| I clienti nuovi non prenotano a più di 6 settimane | Nessun dato | Le attese lunghe si accompagnano a più assenze, ma niente indica proprio sei settimane. Ora è segnata come ipotesi |
+| I clienti nuovi non prenotano con più di 6 settimane di anticipo | Nessun dato | Le attese lunghe si accompagnano a più assenze, ma niente indica proprio sei settimane. Ora è segnata come ipotesi |
 | La prima assenza si perdona | Scelta | Decide chi ha l'attività. Lasciata com'era |
 
 Nella skill sono cambiate cinque righe e se n'è aggiunta una. Tutto il resto è rimasto com'era.
 
-Puoi leggere la skill [prima](examples/appointment-no-shows/before/SKILL.md), [dopo](examples/appointment-no-shows/after/SKILL.md) e [la tabella intera](examples/appointment-no-shows/after/references/evidence.md), tutte in inglese.
-
-## Come capire se una skill funziona
-
-Avere regole giuste è metà del lavoro. L'altra metà è scoprire se la skill fa davvero quello che deve. Per cominciare bastano tre domande, dalla più economica alla più costosa:
-
-1. **Si apre quando deve?** L'agente decide se usare una skill leggendone il nome e la descrizione. Scrivi alcune richieste con le parole che userebbe una persona, metà che dovrebbero farla aprire e metà no, e prova ciascuna in una sessione nuova.
-2. **Trova un errore messo apposta?** Prendi del materiale buono, inserisci un errore di cui conosci la risposta giusta e non dire niente. Poi riprova con lo stesso materiale senza errori: una skill che trova problemi dappertutto è inutile quanto una che non ne trova mai.
-3. **Con e senza la skill, il risultato cambia?** Stesso compito e due sessioni nuove, una con la skill e una senza. Decidi prima che cosa conta come risultato giusto, e lascia giudicare a qualcun altro. Se non cambia nulla, il modello sapeva già farlo, e la skill gli fa solo leggere di più.
-
-La breve guida [testing-a-skill.md](skills/says-who/references/testing-a-skill.md), in inglese, spiega come fare queste prove senza ingannarsi.
+Puoi leggere la skill [prima](examples/appointment-no-shows/before/SKILL.md) e [dopo](examples/appointment-no-shows/after/SKILL.md), e [la tabella intera](examples/appointment-no-shows/after/references/evidence.md). Sono in inglese.
 
 ## Che cosa ho misurato
 
-### Una skill, con e senza Says Who
+### La stessa skill, con e senza Says Who
 
-Ho dato la skill sugli appuntamenti mancati allo stesso modello, Claude Opus 5.6, in due sessioni nuove che potevano usare il web. In una ho chiesto di usare Says Who. Nell'altra ho chiesto semplicemente di correggere ciò che era sbagliato e di spiegarmi perché. Una terza sessione, che non sapeva quale fosse quale, ha confrontato i due risultati e ha riaperto le fonti.
+Ho dato la skill sugli appuntamenti mancati allo stesso modello, Claude Opus 5.6, in due chat nuove che potevano usare il web. In una ho chiesto di usare Says Who. Nell'altra ho chiesto semplicemente di correggere ciò che era sbagliato e di spiegarmi perché. Una terza chat, che non sapeva quale fosse quale, ha confrontato i due risultati e ha riaperto alcune delle fonti.
 
 | | Richiesta semplice | Con Says Who |
 |---|---|---|
 | La regola che fa togliere gli acconti che funzionano | Rimasta: "i calcoli svolti sono tutti corretti" | Trovata e corretta |
 | Il consiglio di prenotare due persone insieme negli appuntamenti da 20 minuti | Tenuto e scritto più chiaramente | Corretto |
-| Regole con una fonte o un calcolo alle spalle | 0 | 11 |
-| Regole della skill in contraddizione fra loro | 5 correzioni | Nessuna notata |
+| Verdetti sostenuti da una fonte o da un calcolo | 0 | 11 su 21 |
+| Mancanze e contraddizioni dentro la skill | 5 interventi, uno nella direzione sbagliata | 1 notata |
 | Ricerche fatte e pagine aperte | 0 | 34 |
-| Tempo e token | 1 minuto, 22.000 | 4 minuti, 94.000 |
+| Tempo | 1 minuto | 4 minuti |
 
-Nel risultato della richiesta semplice c'è una frase che spiega perché questa skill esiste. Sull'effetto dei promemoria, il modello ha scritto che il dato "corrisponde a ciò che so delle ricerche, ma non l'ho controllato".
+Sull'effetto dei promemoria, la richiesta semplice si è chiusa così: il dato "corrisponde a ciò che so delle ricerche, ma non l'ho controllato". Questa skill esiste per quella frase.
 
-Il giudice è riuscito ad aprire quattro delle cinque fonti che aveva scelto, e tutte e quattro dicevano ciò che la tabella riporta. Ha trovato anche qualcosa che a Says Who era sfuggito: per esempio, la skill chiede un acconto ai clienti nuovi e intanto promette che "la prima volta offriamo noi", senza dire che fine fa l'acconto. Says Who guarda fuori dalla skill, e quindi può non accorgersi di due regole che si contraddicono al suo interno. Una revisione normale le vede più facilmente: conviene chiedere tutte e due.
+Il giudice ha scelto cinque fonti. Quattro dicevano ciò che la tabella riporta, la quinta non si è aperta. Ha trovato anche qualcosa che a Says Who era sfuggito: per esempio, la skill chiede un acconto ai clienti nuovi e intanto promette che "la prima volta offriamo noi", senza dire che fine fa l'acconto. Says Who guarda fuori dalla skill, e quindi può non accorgersi di due regole che si contraddicono al suo interno. Per quelle, chiedi anche una revisione normale.
 
-### Lo stesso metodo, nella skill che uso io
+Non serve credermi sulla parola: [le risposte delle due chat e il rapporto del giudice](examples/appointment-no-shows/comparison) sono nell'esempio, senza ritocchi, in inglese.
 
-Ho aggiunto questo metodo alla skill con cui miglioro le altre, e ho confrontato la versione vecchia e quella nuova sugli stessi casi. Casi e risposte giuste li ho scritti prima di toccare la skill. Chi giudicava non sapeva quale versione avesse davanti.
+### Le prove precedenti, su altre skill
 
-| Caso | Senza il metodo | Con il metodo |
-|---|---|---|
-| La mia skill per gli annunci su Amazon, con 11 regole che sapevo già sbagliate | 6 corrette | 9 corrette |
-| Due skill brevi, con un errore messo apposta in ciascuna | 2 corrette, prove esterne per una sola, e parziali | 2 corrette, prove esterne per entrambe |
-| Una skill sana, per vedere se peggiora | Non peggiora | Non peggiora |
-| Una skill più lunga, con 8 errori messi apposta (giudicata da me, sapendo quale fosse quale) | 8 corretti | 8 corretti |
+All'inizio il metodo l'ho provato dentro una skill privata con cui tengo in ordine le mie, scrivendo prima i casi e le risposte giuste. Sulla mia skill per gli annunci di Amazon, dove conoscevo già 11 regole sbagliate, ne ha corrette 9; senza il metodo, 6. Su due skill brevi, con un errore messo apposta in ciascuna, l'errore l'hanno corretto entrambe le versioni, ma solo quella con il metodo ha portato prove esterne in tutti e due i casi. Su una skill più lunga, con otto errori, hanno pareggiato, otto a otto, ma quella l'ho giudicata io, sapendo quale versione fosse quale. Una skill sana non è peggiorata con nessuna delle due.
 
-Un modello potente, quindi, gli errori più noti li trova già da solo. Il metodo serve per quelli che sembrano ragionevoli, e lascia le prove di ciò che ha cambiato.
+Un modello potente, quindi, molti errori li trova già da solo, e questi numeri sono troppo piccoli per dire quanto aggiunge il metodo. Ogni caso è stato provato una volta sola per versione, e una differenza come 9 contro 6 capita circa una volta su tre anche fra due versioni che valgono uguale. Ciò che il metodo ti lascia sono le prove, e quelle le puoi controllare.
 
-**Quanto fidarsi di questi numeri.** Ogni caso è stato provato una volta sola per versione, quindi il caso ha la sua parte: una differenza come 9 contro 6 può uscire per puro caso circa una volta su tre (test esatto di Fisher, p = 0,36). Sulla skill degli annunci, inoltre, la versione nuova ha introdotto quattro affermazioni senza fonte, contro due della vecchia. Per questo il programma ha ora un comando che mostra ogni numero portato da una correzione. Le prove le ho fatte solo con Claude Code. Con Codex e OpenCode ho controllato che la skill, una volta installata, venga trovata, non quanto lavori bene.
+Ho fatto tutte queste prove con Claude Code. Con Codex e OpenCode ho verificato che la skill, una volta installata, venga trovata, non quanto lavori bene.
 
-## Come si installa
+## Come si installa e si prova
 
-Copia la cartella della skill dove il tuo agente cerca le skill:
+**Se non usi il terminale.** In questa pagina premi il pulsante verde *Code*, poi *Download ZIP*, e apri il file scaricato. Poi apri il tuo agente nella cartella di un progetto e scrivi:
+
+> Installa in questo progetto la skill che trovi in Download/says-who-main/skills/says-who.
+
+Per provarla sull'esempio aggiungi: "e installa Download/says-who-main/examples/appointment-no-shows/before come skill con il nome appointment-no-shows".
+
+**Se usi il terminale.** Queste righe valgono per Claude Code, dalla cartella del tuo progetto. L'ultima porta dentro la skill dell'esempio: se ne hai una tua, puoi saltarla.
+
+```bash
+git clone https://github.com/danilolapegna/says-who
+mkdir -p .claude/skills
+cp -r says-who/skills/says-who .claude/skills/
+cp -r says-who/examples/appointment-no-shows/before .claude/skills/appointment-no-shows
+```
+
+Con gli altri agenti cambia solo la cartella:
 
 | Agente | In un solo progetto | In tutti i tuoi progetti |
 |---|---|---|
@@ -148,31 +152,33 @@ Copia la cartella della skill dove il tuo agente cerca le skill:
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
 
-```bash
-git clone https://github.com/danilolapegna/says-who
-mkdir -p .claude/skills && cp -r says-who/skills/says-who .claude/skills/
-```
-
-Se non hai mai usato il terminale, puoi chiederlo direttamente all'agente: "installa la skill che trovi in questa cartella", indicandogli la cartella che hai scaricato.
-
-Poi apri una sessione nuova, in un progetto che contiene almeno una skill, e chiedi:
+**Poi** apri una chat nuova in quel progetto e chiedi:
 
 > Usa says-who sulla mia skill appointment-no-shows.
 
-Per cercare le fonti serve l'accesso al web, e per il piccolo programma serve Python 3. Senza web la skill fa comunque i calcoli e segna il resto come "non controllato". Le istruzioni della skill sono in inglese, ma l'agente ti risponde nella lingua in cui gli scrivi.
+**Che cosa serve.** L'accesso al web per cercare le fonti e Python 3 per il piccolo programma. Senza web la skill fa comunque i calcoli e segna il resto come "non controllato". Senza Python, l'agente compila la tabella a mano. Le istruzioni sono in inglese, ma l'agente ti risponde nella lingua in cui gli scrivi.
 
-## I limiti, detti chiaramente
+**Che cosa succede alla tua skill.** Viene corretta lì dov'è. L'agente ha l'istruzione di conservare prima una copia dell'originale, ma se a quella skill tieni, copiane tu la cartella prima di cominciare.
+
+**Quanto costa.** Gli agenti contano ciò che leggono e scrivono in *token*, cioè pezzi di parole, e il tuo abbonamento o la tua spesa dipendono da quanti ne usi. L'esempio ne ha consumati circa 94.000, contro i 22.000 della richiesta semplice. Per chi paga a consumo sono circa 1,30 dollari contro 0,30. Con un abbonamento non paghi niente in più, ma consumi una parte dei tuoi limiti. Una skill più lunga costa di più, quindi conviene usarla sulle skill che decidono qualcosa, non su una che rinomina dei file.
+
+## Come capire se una skill funziona
+
+Avere regole giuste è metà del lavoro. L'altra metà è scoprire se la skill fa davvero quello che deve, e per cominciare bastano tre domande. Si apre quando serve, e solo allora? Trova un errore messo apposta, e tace quando errori non ce ne sono? Il risultato è diverso da quello che lo stesso modello ottiene senza la skill?
+
+La breve guida [testing-a-skill.md](skills/says-who/references/testing-a-skill.md), in inglese, spiega come fare le tre prove senza ingannarsi, dalla più economica alla più costosa.
+
+## I limiti
 
 - **Riduce le regole senza fondamento, non certifica una skill.** Una fonte può essere sbagliata, vecchia o riguardare un caso diverso dal tuo, e l'agente può leggerla male. La tabella serve a questo: apri i collegamenti delle regole a cui tieni.
 - **Il programma controlla che la prova ci sia, non che sia vera.**
-- **Costa tempo e token**, perché l'agente legge le fonti invece di andare a memoria: nell'esempio, circa quattro volte una richiesta semplice. Conviene per le skill che decidono qualcosa, non per una che rinomina dei file.
-- **Non cerca le contraddizioni fra una regola e l'altra.** Per quelle, chiedi anche una revisione normale.
+- **Può introdurre a sua volta affermazioni senza fonte.** Nella skill degli annunci su Amazon ne ha aggiunte quattro, contro le due della versione senza il metodo. Per questo ora il programma elenca i numeri introdotti da una correzione.
 - **Molte regole non hanno dietro dati solidi.** In questi casi la risposta onesta è "è un'ipotesi, ed ecco come verificarla", e la regola resta.
 - **Per legge, salute e denaro, una tabella non sostituisce un professionista.** La skill indica i punti in cui ne serve uno.
 
 ## Progetti vicini
 
-Altre persone lavorano su problemi simili e, a seconda del tuo, potresti trovarti meglio con i loro strumenti. [load-bearing](https://github.com/danshapiro/skill-load-bearing) controlla le assunzioni di un piano di programmazione prima che venga realizzato. [skill-writer](https://github.com/getsentry/skills), di Sentry, raccoglie le fonti mentre scrivi una skill nuova. [Touchstone](https://github.com/devdacian/touchstone) migliora le skill con revisioni ripetute, affidate a modelli di famiglie diverse. [SkillOpt](https://github.com/microsoft/SkillOpt), di Microsoft, ottimizza una skill in automatico quando hai dei compiti con un punteggio. [skill-creator](https://github.com/anthropics/skills), di Anthropic, ti aiuta a scriverne una e a confrontarne le versioni: se non hai ancora nessuna skill, è un buon punto di partenza.
+Altre persone lavorano su problemi simili e, a seconda del tuo, potresti trovarti meglio con i loro strumenti. [load-bearing](https://github.com/danshapiro/skill-load-bearing) controlla le ipotesi su cui si regge un piano di programmazione, prima che venga realizzato. [skill-writer](https://github.com/getsentry/skills), di Sentry, raccoglie le fonti mentre scrivi una skill nuova. [Touchstone](https://github.com/devdacian/touchstone) migliora le skill con revisioni ripetute, affidate a modelli diversi. [skill-creator](https://github.com/anthropics/skills), di Anthropic, ti aiuta a scriverne una e a confrontarne le versioni: se non hai ancora nessuna skill, è un buon punto di partenza.
 
 ## Licenza
 
