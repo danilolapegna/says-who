@@ -20,7 +20,7 @@ Take a real task with an answer you can verify. Run it twice in new sessions: on
 
 - Decide beforehand what counts as right, in points a stranger could check.
 - Let someone else judge, or another session that does not know which result came from which version.
-- Repeat before you believe a small difference. The same request can come out differently twice: with twelve checks, 10 out of 12 against 12 out of 12 happens by chance about half the time (Fisher's exact test, p = 0.48).
+- Repeat before you believe a small difference. The same request can come out differently twice: if one version passes 10 checks out of 12 and the other all 12, two equally good versions would show a gap that large about half the time (Fisher's exact test, p = 0.48).
 - Look at the cases one by one. An average can hide a task that got worse.
 
 If the result does not change, that is an answer too: the model already did it without help, and the skill costs reading time for nothing.

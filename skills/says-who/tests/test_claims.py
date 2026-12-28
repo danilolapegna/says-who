@@ -36,6 +36,20 @@ class ListLines(unittest.TestCase):
         self.assertIn("declared choice", out)
 
 
+class AddedNumbers(unittest.TestCase):
+    def test_shows_only_the_numbers_the_improvement_brought_in(self):
+        with tempfile.TemporaryDirectory() as folder:
+            old, new = Path(folder) / "old", Path(folder) / "new"
+            for path in (old, new):
+                path.mkdir()
+            (old / "SKILL.md").write_text("- Stop after 15 clicks.\n- Ask 8 questions.\n", encoding="utf-8")
+            (new / "SKILL.md").write_text("- Stop after 3 / rate clicks.\n- Ask 8 questions.\n- Say hello.\n", encoding="utf-8")
+            (new / "evidence.md").write_text("| a | b | c | wrong | calculation: 0.94^15 = 39.5% | d |\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B", str(TOOL), "added", str(old), str(new)], capture_output=True, text=True)
+        self.assertIn("SKILL.md:1 [new: 3]", result.stdout)
+        self.assertIn("\n1 lines", result.stdout)
+
+
 class CheckTable(unittest.TestCase):
     def test_accepts_verdicts_with_proof(self):
         for row in (

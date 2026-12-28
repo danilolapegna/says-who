@@ -70,7 +70,13 @@ Three limits keep the cure from being worse than the disease:
 
 Build one case in which the old rule and the new rule give **different answers**, and settle which one is right with something neither of them contains: a calculation, a published figure, something that has already happened. If you cannot find such a case, the correction changes no decision: undo it.
 
-Then search the whole skill for leftover copies of the old rule.
+Then check your own work in two ways. Search the whole skill for leftover copies of the old rule. And look at the numbers you brought in yourself, because a correction can slip in a guess of its own:
+
+```bash
+python3 scripts/claims.py added <original> <improved skill>
+```
+
+Every line it prints needs a row in the table or a label that says it is a choice.
 
 ## 7. Hand over the evidence
 

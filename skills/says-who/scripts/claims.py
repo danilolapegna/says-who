@@ -2,11 +2,13 @@
 """Find the lines of a skill worth questioning, and check that the verdicts carry evidence.
 
     claims.py list  <skill folder or SKILL.md>     lines with numbers, limits, absolutes, causes, comparisons
+    claims.py added <original> <improved>          lines with numbers that the improvement itself brought in
     claims.py check <evidence.md>                  the table of verdicts: does every verdict have its proof?
 
 Standard library only. No network, no model calls, never writes a file.
 
 `list` finds lines, not lies: a wrong rule written without numbers or signal words is found by reading.
+`added` skips evidence.md, where the proofs are. Some of the lines it prints are only old rules in new words.
 `check` sees that a proof is there and has the right shape. It cannot tell whether the proof is true.
 
 Exit codes: 0 fine, 1 the table needs work, 2 file or table not found.
@@ -90,6 +92,29 @@ def run_list(target, as_json):
     return 0
 
 
+def numbers_in(line):
+    """Each number with the word that follows it: "5 orders" is new even if "5 days" was already there."""
+    found = re.findall(rf"(\d+(?:[.,]\d+)*|\b(?:{NUMBER_WORDS})\b)(\s*%|[\s*_-]+[^\W\d]+)?", without_numbering(line).lower())
+    return {(number + " " + re.sub(r"[\s*_-]", "", word)).strip() for number, word in found}
+
+
+def run_added(original, improved):
+    for target in (original, improved):
+        if not target.exists():
+            print(f"claims: not found: {target}", file=sys.stderr)
+            return 2
+    old = original.rglob("*.md") if original.is_dir() else [original]
+    known = set().union(*(numbers_in(line) for path in old for _, line in prose_lines(path.read_text(encoding="utf-8"))))
+    found = [(item, sorted(numbers_in(item["text"]) - known)) for item in find_lines(improved)
+             if not item["where"].split(":")[0].endswith("evidence.md")]
+    found = [(item, new) for item, new in found if new]
+    for item, new in found:
+        print(f"{item['where']} [new: {', '.join(new)}{'; has a source' if item['has_source'] else ''}] {item['text'][:240]}")
+    print(f"\n{len(found)} lines with a number that the original did not have. "
+          "Each one needs a proof in the table, or a label that says it is a choice.")
+    return 0
+
+
 def cells(row):
     return [c.replace("\\|", "|").strip() for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
 
@@ -97,19 +122,19 @@ def cells(row):
 def problems_in(row):
     verdict, proof = re.sub(r"[*_`]", "", row["verdict"]).strip().lower(), row["proof"]
     if verdict not in VERDICTS:
-        return verdict, [f"verdict “{row['verdict']}” is not one of: {', '.join(VERDICTS)}"]
-    found = [f"“{name}” is empty" for name in ("where", "rule", "if wrong") if row[name].lower() in EMPTY]
+        return verdict, [f"verdict '{row['verdict']}' is not one of: {', '.join(VERDICTS)}"]
+    found = [f"'{name}' is empty" for name in ("where", "rule", "if wrong") if row[name].lower() in EMPTY]
     if verdict in ("confirmed", "wrong", "depends") and not WORKED.search(proof):
         if not LINK.search(proof):
-            found.append(f"“{verdict}” needs a link to the source, or “calculation:”, “measurement:”, “simulation:”")
+            found.append(f"'{verdict}' needs a link to the source, or 'calculation:', 'measurement:', 'simulation:'")
         elif not YEAR.search(LINK.sub(" ", proof)):
             found.append("the source has no date")
     if verdict in ("wrong", "depends") and row["change"].lower() in EMPTY:
-        found.append(f"“{verdict}” but nothing changed in the skill")
+        found.append(f"'{verdict}' but nothing changed in the skill")
     if verdict in ("no data", "not checked") and not HOW.search(proof):
-        found.append(f"“{verdict}” needs “how to check: …”")
+        found.append(f"'{verdict}' needs 'how to check: …'")
     if verdict == "choice" and proof.lower() in EMPTY:
-        found.append("“choice” needs to say whose choice it is")
+        found.append("'choice' needs to say whose choice it is")
     return verdict, found
 
 
@@ -147,10 +172,15 @@ def main():
     listing = commands.add_parser("list", help="lines of a skill worth questioning")
     listing.add_argument("skill", type=Path)
     listing.add_argument("--json", action="store_true")
+    adding = commands.add_parser("added", help="numbers that the improvement brought in")
+    adding.add_argument("original", type=Path)
+    adding.add_argument("improved", type=Path)
     checking = commands.add_parser("check", help="check the table of verdicts")
     checking.add_argument("evidence", type=Path)
     args = parser.parse_args()
-    return run_list(args.skill, args.json) if args.command == "list" else run_check(args.evidence)
+    if args.command == "list":
+        return run_list(args.skill, args.json)
+    return run_added(args.original, args.improved) if args.command == "added" else run_check(args.evidence)
 
 
 if __name__ == "__main__":
