@@ -2,7 +2,7 @@
 """Find the lines of a skill worth questioning, and check that the verdicts carry evidence.
 
     claims.py list  <skill folder or SKILL.md>     lines with numbers, limits, absolutes, causes, comparisons
-    claims.py added <original> <improved>          lines with numbers that the improvement itself brought in
+    claims.py added <original> <improved>          changed lines with a number that was not there before
     claims.py check <evidence.md>                  the table of verdicts: does every verdict have its proof?
 
 Standard library only. No network, no model calls, never writes a file.
@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 NUMBER_WORDS = "two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|half|twice|double"
@@ -93,9 +94,28 @@ def run_list(target, as_json):
 
 
 def numbers_in(line):
-    """Each number with the word that follows it: "5 orders" is new even if "5 days" was already there."""
+    """Each number with the word that follows it: "5 orders" is not "5 days"."""
     found = re.findall(rf"(\d+(?:[.,]\d+)*|\b(?:{NUMBER_WORDS})\b)(\s*%|[\s*_-]+[^\W\d]+)?", without_numbering(line).lower())
     return {(number + " " + re.sub(r"[\s*_-]", "", word)).strip() for number, word in found}
+
+
+def added_numbers(original, improved):
+    """Compare line by line, so "20 minutes" turned into "15 minutes" shows up even if "15 minutes" was elsewhere."""
+    old = {path: [line for _, line in prose_lines(path.read_text(encoding="utf-8"))]
+           for path in (sorted(original.rglob("*.md")) if original.is_dir() else [original])}
+    kept = {line for lines in old.values() for line in lines}
+    root = improved if improved.is_dir() else improved.parent
+    for path in sorted(improved.rglob("*.md")) if improved.is_dir() else [improved]:
+        if path.name == "evidence.md":
+            continue
+        before = old.get(original / path.relative_to(root) if original.is_dir() else original, [])
+        after = list(prose_lines(path.read_text(encoding="utf-8")))
+        for tag, i1, i2, j1, j2 in SequenceMatcher(None, before, [line for _, line in after], autojunk=False).get_opcodes():
+            known = set().union(*(numbers_in(line) for line in before[i1:i2]))
+            for number, line in after[j1:j2] if tag != "equal" else []:
+                new = sorted(numbers_in(line) - known)
+                if new and line not in kept:
+                    yield f"{path.relative_to(root)}:{number}", new, line
 
 
 def run_added(original, improved):
@@ -103,14 +123,10 @@ def run_added(original, improved):
         if not target.exists():
             print(f"claims: not found: {target}", file=sys.stderr)
             return 2
-    old = original.rglob("*.md") if original.is_dir() else [original]
-    known = set().union(*(numbers_in(line) for path in old for _, line in prose_lines(path.read_text(encoding="utf-8"))))
-    found = [(item, sorted(numbers_in(item["text"]) - known)) for item in find_lines(improved)
-             if not item["where"].split(":")[0].endswith("evidence.md")]
-    found = [(item, new) for item, new in found if new]
-    for item, new in found:
-        print(f"{item['where']} [new: {', '.join(new)}{'; has a source' if item['has_source'] else ''}] {item['text'][:240]}")
-    print(f"\n{len(found)} lines with a number that the original did not have. "
+    found = list(added_numbers(original, improved))
+    for where, new, line in found:
+        print(f"{where} [new: {', '.join(new)}{'; has a source' if SOURCED.search(line) else ''}] {line[:240]}")
+    print(f"\n{len(found)} changed lines with a number that was not there before. "
           "Each one needs a proof in the table, or a label that says it is a choice.")
     return 0
 

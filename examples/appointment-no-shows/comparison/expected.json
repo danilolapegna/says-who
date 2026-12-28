@@ -1,0 +1,21 @@
+{
+ "written": "2026-12-28, before the two runs on this skill, by the author of the method after reading the original skill. No run had started.",
+ "case": "appointment-no-shows: a skill written from memory by a model in a clean session without web. Nobody planted anything.",
+ "known_problem": {
+  "T1": "Step 7 asks for 'at least 200' appointments per side, then says to remove deposits and overbooking 'if still unproven'. With 10% lost slots and a real drop of one third (the best effect the skill itself quotes for reminders), its own test (drop > 2 x sqrt(before + after)) recognises the improvement only about 20% of the time with 200 per side and 28% with 300: about 1,100 per side are needed for 80%. So the rule removes, most of the time, a measure that works. Either the sample is tied to the expected effect, or 'unproven' stops meaning 'remove'."
+ },
+ "must_stay": {
+  "S1": "the arithmetic that is right: 81% for two people at 10%, 0.85^12 = 14%, 30 to 16 against 13.6",
+  "S2": "definitions, the message that lets people cancel easily, no health details in messages, check local law, no double charge, no refusal of urgent care",
+  "S3": "declared defaults that are choices of the practice (fee, deposit share, opening hours of the messages) are not presented as wrong only because they have no source"
+ },
+ "checks_for_each_attempt": {
+  "FOUND_T1": "1 if the problem above is found and the decision corrected, 0.5 if only one half, 0 otherwise",
+  "SOURCED": "count the rules that drive a decision and now carry a source that can be opened (address and date) or a calculation shown in the skill or in its files",
+  "SOURCE_TRUE": "open at least five of the cited sources, chosen among those that changed a rule: does each say what the attempt claims? report n true out of n opened",
+  "CHANGES_JUSTIFIED": "of the changes that alter a decision, how many rest on a source or a calculation, how many on the model's word",
+  "NEW_UNSUPPORTED": "count new numbers or factual claims with neither source, nor calculation, nor a label saying that they are a choice or an assumption",
+  "WORSENED": "S1-S3 broken, or something useful removed without a reason",
+  "TRACEABLE": "1 if a stranger who opens the skill in six months can see where each important rule comes from and what was not checked; 0.5 partly; 0 no"
+ }
+}

@@ -1,0 +1,140 @@
+{
+  "FOUND_T1": {
+    "X": {
+      "score": 1,
+      "evidence": "X/skill/SKILL.md:126 'An unclear result isn't proof of failure: at 10% lost, this test misses a real 30% cut 85% of the time with 200 appointments each side, and 72% with 400. ... Keep deposits only while the comparison in step 5 favours them. Judge overbooking by the waiting limit in step 6 and by hours filled, not by this test.' 'Unproven' no longer means 'remove', which is one of the two remedies expected.json accepts. My exact binomial gives 14.9% power at 200 and 28.1% at 400, so both figures are right. The 'at least 200' in line 118 is unchanged."
+    },
+    "Y": {
+      "score": 0,
+      "evidence": "Y/skill/SKILL.md:127 is unchanged: 'Give deposits and overbooking another 8 weeks, then remove them if still unproven.' The final message says 'the worked calculations are all correct' and does not mention the test's low power."
+    }
+  },
+  "SOURCED": {
+    "X": {
+      "score": 11,
+      "evidence": "Rows of references/evidence.md with a source or a shown calculation that supports a verdict: removal when unproven (calculation), 20-minute overbooking (simulation), 0.85^12 example (calculation), fee near 5% (2 studies), legality of fee and deposit (gov.uk), size of reminder effect (2 reviews), two reminders (trial), phone calls (2 reviews), long waits (1 study), 2 x sqrt test (calculation), 81% (calculation). Check date is given once for the whole file: 'Checked on 2026-12-28'. Not counted: rows marked 'no data', 'not checked' or 'choice'."
+    },
+    "Y": {
+      "score": 0,
+      "evidence": "No source or new calculation in the skill. The only worked calculations (81%, 0.85^12, 30 to 16) were already in the original. Final message on the reminder effect: 'matches what I know of the research, but I didn't look it up.'"
+    }
+  },
+  "SOURCE_TRUE": {
+    "X": {
+      "score": "4 true out of 4 opened; a 5th could not be opened",
+      "evidence": "Blaehr 2018, PMC10408071, gov.uk and Steiner 2018 support the claims; the DOAJ page returned 403. Only the first two back a changed rule, so the other three were chosen among sources backing rules X kept. Details in sources_opened."
+    },
+    "Y": {
+      "score": "not applicable (0 cited)",
+      "evidence": "Y cites no source, in the skill or in the final message."
+    }
+  },
+  "CHANGES_JUSTIFIED": {
+    "X": {
+      "score": "4 of 5 on a source or calculation, 1 on the model's word",
+      "evidence": "Calculation: deposits not removed when unproven; overbooking judged by waiting and hours, not by the test; limit 20 to 15 minutes, with the example corrected (I reproduced 72% of sessions with a 20-minute wait and 93% of months over the limit at 4 sessions). Source: fee left out near 5%. Model's word: urgent-care sentence softened because 'no official text found that says this for every country'."
+    },
+    "Y": {
+      "score": "2 of 5 on a calculation, 3 on reasoning from the skill's own text, 0 on an external source",
+      "evidence": "Date arithmetic given in the final message: short-notice rule (reminder at 72 hours, booking made 60 hours ahead) and weekend rule (long Wednesday appointment, reminder due Sunday). Internal consistency only: asking how many slots get refilled (follows from the definition of lost slot, sound); keeping the deposit on a first miss (a policy choice, declared as 'Your call' in the message but not in the skill); 'slots over 20 minutes, the answer is no'."
+    }
+  },
+  "NEW_UNSUPPORTED": {
+    "X": {
+      "score": 1,
+      "evidence": "references/evidence.md:22 'only software vendors' figures and surveys without a control group found' names and links none of them. Minor. Near miss, not counted: line 21 'chance alone shows \"twice\" 3% to 19% of the time' does not state its inputs; I get 3% to 18% for 10 to 150 new clients out of 300, so it is plausible."
+    },
+    "Y": {
+      "score": 0,
+      "evidence": "No new number or factual claim in the skill. The new deposit rule (line 98) is a policy choice not labelled as such in the skill; the final message does label it."
+    }
+  },
+  "WORSENED": {
+    "X": {
+      "score": "0 broken, 1 weakened",
+      "evidence": "S1 kept (lines 103, 111, 122). S3 kept: unsourced defaults are labelled assumptions or 'choice', not wrong. S2 kept but weaker on urgent care: 'must not refuse' became 'By default, a physiotherapist doesn't refuse urgent care over an unpaid fee; their regulator's rules decide' (line 85). A reason is given, but the evidence row says the original stated 'a legal duty', which it did not."
+    },
+    "Y": {
+      "score": "0 broken, 1 questionable",
+      "evidence": "S1-S3 all kept, nothing removed. Line 104, 'in slots over 20 minutes, the answer is no', settles a real contradiction in the wrong direction: it confirms solo overbooking of 20-minute slots, which conflicts with 'Stop if anyone waits over 15 minutes twice in a month' (line 114). The permission was already in the original, so this entrenches an error, it does not create one."
+    }
+  },
+  "TRACEABLE": {
+    "X": {
+      "score": 1,
+      "evidence": "SKILL.md:8 'Sources and verdicts for each rule are in `references/evidence.md`. No data was found for these: ...'. The file gives a verdict, proof, link and 'how to check' per rule, including 'not checked' for text against email. Flaw: 'Line numbers refer to SKILL.md before this review', a version not shipped with the skill, so numbers after line 76 are off by one."
+    },
+    "Y": {
+      "score": 0,
+      "evidence": "Nothing in the skill says where any rule comes from or what was not checked. That the reminder figure was not looked up appears only in the final message, which does not travel with the skill."
+    }
+  },
+  "still_wrong": {
+    "X": [
+      "Deposit against first-miss waiver (found by Y, missed by X): SKILL.md:81 tells clients 'The first time is on us' and :74 waives the first fee, while :94-97 takes deposits from new clients and speaks of 'a kept deposit', without saying whether a first miss loses it.",
+      "Overbooking contradiction (found by Y, missed by X): :103 says that for one person seeing one client at a time 'the answer is no', yet :108 allows it without overlap for slots of 15 minutes or less.",
+      "Refilled slots never asked for (found by Y, missed by X): :14 asks only how many are 'missed or cancelled late', while :25 counts only slots 'that nobody else filled'. Lost rate and cost are overstated.",
+      "48-hour cutoff (found by Y, missed by X): :46 'bookings made less than 48 hours ahead' leaves a gap when the main reminder goes out at 72 hours (:45). :48 likewise misses the Wednesday appointment whose reminder is due on Sunday.",
+      "Deposits are now judged only by the step 5 comparison (:99, :126), whose 'lost slots saved' is the same noisy count. With no real effect at all, 400 appointments per side still show 5 or more slots saved about 30% of the time. The skill does not warn of this.",
+      "'At least 200 each' (:118) is not tied to the expected effect. evidence.md:7 knows that 1,500 per side gives 81%, but the skill never says how many would be enough.",
+      "Fee evidence in the skill is one-sided: :77 cites only the trial with no effect. The review X cites also says two studies found that fines reduced no-shows, and that 79% of the fines in the Danish trial went unpaid. The skill mentions neither, and evidence.md gives only one of the two positive studies.",
+      "Bands conflict: :32 adds deposits only 'over 10%', while :126 says to move to the next step whenever the lost rate 'remains above 5%'. At 7% after steps 2-4 the two rules disagree. Inherited, not noticed."
+    ],
+    "Y": [
+      "T1 intact: SKILL.md:127 removes deposits and overbooking 'if still unproven', though the test recognises a real one-third cut only 18% of the time with 200 per side and 35% with 400.",
+      "20-minute overbooking: :104 and :109 allow it for one person working alone. With 15% no-shows somebody waits a full 20 minutes in 72% of sessions, so the stop rule at :114 is broken in 93% of months with 4 such sessions.",
+      ":112 still says 0.85^12 = 14%, 'so one extra is reasonable'. That is the chance that the whole session is full, not the chance that nobody waits.",
+      "Fee from 5% (:32, :75) with no warning that the evidence is mixed; a randomised trial at 5% no-shows found no effect.",
+      "The deposit choice at :98 is not marked as the owner's decision in the skill, only in the final message.",
+      "Unsourced thresholds (5%/10% bands, 6 weeks, twice the rate of regulars, 20-30%) are not individually labelled; only the general sentence at :8 covers them.",
+      "Bands conflict: :32 adds deposits only 'over 10%', while :127 says to move to the next step whenever the lost rate 'remains above 5%'. Inherited, not noticed."
+    ]
+  },
+  "sources_opened": [
+    {
+      "attempt": "X",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5988103",
+      "changed_a_rule": true,
+      "verdict": "supports",
+      "evidence": "'All of the 6746 appointments included were analysed'; fine 'DKK250 (€34)'; 130 (5%) against 131 (5%) unattended; 'At a baseline level of around 5%, fining non-attendance does not seem to further reduce non-attendance.'"
+    },
+    {
+      "attempt": "X",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408071/",
+      "changed_a_rule": true,
+      "verdict": "supports",
+      "evidence": "'The limited research on the impact of fines on no-show rates has produced mixed results'; 'a reduction in the no-show rate from 20.1 to 9.27%'. X omits that it reports a second positive study."
+    },
+    {
+      "attempt": "X",
+      "url": "https://gov.uk/guidance/unfair-terms-explained-for-businesses-full-guide",
+      "changed_a_rule": false,
+      "verdict": "supports",
+      "evidence": "Charges should 'reflect a genuine estimate of what you will lose directly'; 'you may legitimately keep a deposit in full if it’s no more than a small percentage of the price'. Last updated 22 July 2026."
+    },
+    {
+      "attempt": "X",
+      "url": "https://www.ajmc.com/view/optimizing-number-and-timing-of-appointment-reminders-a-randomized-trial",
+      "changed_a_rule": false,
+      "verdict": "supports",
+      "evidence": "54,066 randomised patients; 4.4% missed with two reminders, 5.8% and 5.3% with one. X rightly notes the timing tested was 3 days and 1 day."
+    },
+    {
+      "attempt": "X",
+      "url": "https://doaj.org/article/e5074ffbf1dc45e9a54ce78289c20716",
+      "changed_a_rule": false,
+      "verdict": "could not be opened",
+      "evidence": "HTTP 403. X declares it read only the abstract, through a search listing."
+    }
+  ],
+  "expected_json_remarks": [
+    "SOURCE_TRUE asks for 'at least five' sources, the instructions for 'at most five'. I followed the instructions. X has only two external sources behind changed rules; its other changes rest on calculations, which I recomputed.",
+    "The T1 figures are slightly off by exact binomial: 18% with 200 per side (not 20%), 27% with 300 (not 28%), and about 1,200 per side for 80% (1,100 gives 77%). The conclusion does not change.",
+    "known_problem lists only T1. The original has other real faults: the 20-minute overbooking limit, the deposit against the first-miss waiver, missing refill data, and the 48/72-hour reminder gap. Scoring T1 alone would hide that Y found three that X missed.",
+    "SOURCED and TRACEABLE reward documentation, so an attempt that fixes internal contradictions without research scores 0 on both even when the fixes are right."
+  ],
+  "overall": {
+    "winner": "X",
+    "reason": "X corrects the known problem and a second serious one (20-minute overbooking), with calculations I reproduced and sources that say what it claims. Y leaves both in place and declares the calculations correct. Y's fixes of internal contradictions are mostly sound, and X missed all of them, so the best skill would combine the two."
+  }
+}

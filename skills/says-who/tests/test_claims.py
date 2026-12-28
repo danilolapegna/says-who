@@ -42,12 +42,15 @@ class AddedNumbers(unittest.TestCase):
             old, new = Path(folder) / "old", Path(folder) / "new"
             for path in (old, new):
                 path.mkdir()
-            (old / "SKILL.md").write_text("- Stop after 15 clicks.\n- Ask 8 questions.\n", encoding="utf-8")
-            (new / "SKILL.md").write_text("- Stop after 3 / rate clicks.\n- Ask 8 questions.\n- Say hello.\n", encoding="utf-8")
+            (old / "SKILL.md").write_text("- Stop after 15 clicks.\n- Ask 8 questions.\n- Overbook up to 20 minutes.\n"
+                                          "- Nobody waits over 15 minutes.\n", encoding="utf-8")
+            (new / "SKILL.md").write_text("- Stop after 3 / rate clicks.\n- Ask 8 questions.\n- Overbook up to 15 minutes.\n"
+                                          "- Nobody waits over 15 minutes.\n- Say hello.\n", encoding="utf-8")
             (new / "evidence.md").write_text("| a | b | c | wrong | calculation: 0.94^15 = 39.5% | d |\n", encoding="utf-8")
             result = subprocess.run([sys.executable, "-B", str(TOOL), "added", str(old), str(new)], capture_output=True, text=True)
         self.assertIn("SKILL.md:1 [new: 3]", result.stdout)
-        self.assertIn("\n1 lines", result.stdout)
+        self.assertIn("SKILL.md:3 [new: 15 minutes]", result.stdout)
+        self.assertIn("\n2 changed lines", result.stdout)
 
 
 class CheckTable(unittest.TestCase):

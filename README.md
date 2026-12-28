@@ -10,11 +10,11 @@
 
 # Says Who: check what your agent's skills take for granted
 
-**"Drop a keyword after 15 clicks without a sale." The agent reads it, and obeys every time. Says who?**
+**"Drop an ad keyword after 15 clicks without a sale." The agent reads it, and obeys every time. Says who?**
 
-If you use an AI agent such as Claude Code, Codex or OpenCode, sooner or later you give it some *skills*: pages of instructions that it opens when a certain job comes up, like managing ads, preparing a quote or reading a survey. More and more often another AI writes those pages, and they read very well. The weak spot is the rules inside them. Some come from a source. Others are just what the model happened to remember. On the page, they look exactly the same.
+If you use an AI agent, one of those programs that do jobs for you on your computer, such as Claude Code, Codex or OpenCode, sooner or later you give it some *skills*: pages of instructions that it opens when a certain job comes up, like managing ads, preparing a quote or reading a survey. More and more often another AI writes those pages, and they read very well. The weak spot is the rules inside them. Some come from a source. Others are just what the model happened to remember. On the page, they look exactly the same.
 
-Says Who is a skill that improves other skills. It lists the rules a skill uses to make decisions, asks where each one comes from, and looks outside for data that could prove it wrong. Then it changes what the evidence gives it a reason to change. You get the improved skill back, with a table that shows, rule by rule, what the proof is or that there is none, so that you can disagree.
+Says Who is a skill that improves other skills. It lists the rules a skill uses to make decisions, asks where each one comes from, and looks outside for data that could prove it wrong. Then it corrects the rules that do not hold up, and labels as assumptions the ones it found no evidence for. You get the improved skill back, with a table showing the proof behind each rule, or that there is none, so you can judge for yourself.
 
 It works on skills you already have. If you have none yet, you can [try it on the one in the example](#install-it-and-try-it).
 
@@ -24,7 +24,7 @@ Says Who is part of my research at [DL Frontier Lab](https://danilolapegna.com/e
 
 ## A sensible number that dropped good keywords
 
-One of the skills I work with manages ads for books on Amazon. You choose the words that make your ad appear, and you pay for every click, so at some point you have to decide when a keyword is not worth it. The skill had an answer: 15 clicks and no orders, drop it. It sounded careful, and two full reviews of the skill had let it through.
+One of the skills I work with manages ads for books on Amazon. You choose the search words that make your ad appear, the *keywords*, and you pay for every click, so at some point you have to decide when a keyword is not worth it. The skill had an answer: 15 clicks and no orders, drop it. It sounded careful, and two full reviews of the skill had let it through.
 
 Then I did the maths. Say 6 clicks in 100 end in an order, which was the rate I was working with. How often does a perfectly good keyword go without a single order, by pure bad luck?
 
@@ -34,7 +34,7 @@ Then I did the maths. Say 6 clicks in 100 end in an order, which was the rate I 
 
 With the 15-click rule, a good keyword had a 40% chance of being thrown away. After 50 clicks the chance goes down to 5%. Rereading the skill would not have shown it, because the sentence was fine. It was the number that had never been checked.
 
-The new rule is not a better guess. It is a formula: 3 divided by the conversion rate, which is the share of clicks that end in an order. With 6 orders in 100 clicks it gives 3 ÷ 0.06, so 50 clicks. With 10 in 100, it gives 30. Statisticians call it the [rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(statistics)).
+The new rule is a formula instead of a fixed number: 3 divided by the conversion rate, which is the share of clicks that end in an order. With 6 orders in 100 clicks it gives 3 ÷ 0.06, so 50 clicks. With 10 in 100, it gives 30. Statisticians call it the [rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(statistics)). It still drops a good keyword 5% of the time. That 5% is a choice, and you can make a different one: 3 becomes 4.6 if you accept only 1%.
 
 ## A correct rule that quietly went out of date
 
@@ -52,19 +52,17 @@ These two cases are why I made this skill, not proof that it works. What I measu
 
 **A wrong rule does more damage inside a skill than in a chat.** In a chat you read the answer and can object. A skill is applied every time, by an agent that treats it as instructions. In SkillsBench, a study on 87 tasks, skills curated by people raised the success rate of three agents by 18 to 25 points. Skills that the models had written for themselves lowered it by 8 to 12, below having no skill at all. The authors found several causes, and one is this: "wrong assumptions become load-bearing", which means that the rest of the work ends up resting on them ([SkillsBench, 2026](https://arxiv.org/abs/2602.12670)).
 
-**Checking every sentence would be a waste, though.** Another study found that skills help mostly by giving a good procedure, and only rarely by adding facts ([Demystifying Agent Skills, 2026](https://arxiv.org/abs/2608.14036)). That is why Says Who looks only at the rules that decide something.
-
 ## How it works
 
 <p align="center">
   <img src="assets/method-en.png" width="880" alt="The path of one rule. 'Drop a keyword after 15 clicks with no orders' has no source and no data, and nobody chose it. At 6% conversion, a good keyword gets no orders in 15 clicks 40% of the time. The correction is 3 divided by the conversion rate, which gives 50 clicks. The deciding case: a good keyword at 20 clicks is dropped by the old rule and kept by the new one.">
 </p>
 
-1. **List the rules that decide something.** A small script finds the lines with numbers, limits, "always", "better than", "best practice". The agent then reads the skill for the rules without such words. If a rule could be false without changing any decision, it is left out.
+1. **List the rules that decide something.** A small program that comes with the skill finds the lines with numbers, limits, "always", "better than", "best practice". The agent then reads the skill for the rules without such words. If a rule could be false without changing any decision, it is left out.
 2. **Ask each one: says who?** A rule can come from a source, from your data, from somebody's choice, or from nowhere. Choices are not touched: if you want at most eight questions in a survey, that is your business.
-3. **Look for the data that would prove it wrong.** Not for a confirmation, because almost every rule has a web page that repeats it. First your own data, then a calculation, then original studies and official documentation, opened and read.
+3. **Look for the data that would prove it wrong.** Not for a confirmation, because almost every rule has a web page that repeats it. First your own data, then a calculation, then original studies and official documentation. The agent has to open them, and if it could read only the summary the table says so.
 4. **Give a verdict.** Confirmed, wrong, depends, no data, choice, not checked. The last one matters: what was not checked is written down.
-5. **Change as little as possible.** A fixed number that depends on something becomes a formula, a condition or a question. What was right stays as it was. The agent is told never to swap one unsupported number for another, and a command in the script lists every number the correction brought in, so that you can see for yourself.
+5. **Change as little as possible.** A fixed number that depends on something becomes a formula, a condition or a question. What was right stays as it was. The agent is told never to swap one unsupported number for another, and the program lists the changed lines with a number that was not there before, so that you can see for yourself.
 6. **Test it on a case where the two rules disagree.** The agent builds a case in which the old rule and the new one give different answers, then settles it with something neither of them contains. If no such case exists, the correction changes nothing and is undone.
 7. **Hand over the evidence.** The table stays with the skill, so whoever opens it in six months can see where each rule came from and when.
 
@@ -84,12 +82,12 @@ It sounds like plain common sense: if you cannot show that something works, drop
 
 Step 5 compares the appointments saved with the bookings lost because of the deposit.
 
-The table it left behind has 21 rows: 3 rules wrong, 3 that depend on something, 5 confirmed, 7 with no solid data either way, 2 choices and 1 not checked. Here are five of them:
+The table it left behind has 21 rows: 3 rules or examples wrong, 3 that depend on something, 5 confirmed, 7 with no solid data either way, 2 choices and 1 not checked. Here are five of them:
 
 | The skill said | Verdict | What turned up |
 |---|---|---|
-| As a last resort, you can overbook if slots are 20 minutes or less | Wrong | With 15% no-shows, the two people sharing a slot both turn up 72% of the time, and one of them waits 20 minutes. The skill itself allows 15 |
-| From 5% of appointments lost, charge a fee | Depends | In a [randomised trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC5988103/) at a clinic where 5% were already being missed, a fine of 34 euros changed nothing. Other studies are mixed |
+| As a last resort, you can book two clients at the same time if appointments last 20 minutes or less | Wrong | If 15% of clients do not turn up, those two both arrive 72% of the time, and one of them waits 20 minutes. The skill itself allows 15 |
+| From 5% of appointments lost, charge a fee | Depends | In a [study that chose at random who risked a fine](https://pmc.ncbi.nlm.nih.gov/articles/PMC5988103/), at a clinic where 5% of appointments were already being missed, 34 euros changed nothing. Other studies are mixed |
 | Reminders cut missed appointments by a quarter to a third | Confirmed | Two reviews of the studies found [25%](https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/) and [34%](https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/) |
 | New clients cannot book more than 6 weeks ahead | No data | Long waits do go with more missed appointments, but nothing says six weeks. Now labelled as an assumption |
 | The first missed appointment is forgiven | Choice | It is up to the practice. Left alone |
@@ -102,38 +100,45 @@ You can read the skill [before](examples/appointment-no-shows/before/SKILL.md) a
 
 ### The same skill, with and without Says Who
 
-I gave the skill about missed appointments to the same model, Claude Opus 5.6, in two new chats that could both use the web. In one I asked to use Says Who. In the other I simply asked to correct whatever was wrong and tell me why. A third chat, which did not know which was which, compared the two results and reopened some of the sources.
+I gave the skill about missed appointments to the same model, Claude Opus 5.6, in two new chats that could both use the web. In one I asked to use Says Who. In the other I simply asked to correct whatever was wrong and tell me why. A third chat acted as judge, without knowing which result was which. It had a list of checks that I had written before starting, and the rule about deposits was on it, because I had already noticed that one.
 
 | | Simple request | With Says Who |
 |---|---|---|
 | The rule that drops working deposits | Left in: "the worked calculations are all correct" | Found and corrected |
-| The advice to overbook 20-minute slots | Kept and made clearer | Corrected |
-| Verdicts backed by a source or a calculation | 0 | 11 of 21 |
-| Gaps and clashes inside the skill | 5 fixes, one of them the wrong way | 1 noticed |
+| Booking two clients together in 20-minute appointments | Kept and made clearer | Corrected |
+| Verdicts backed by a source or a calculation (the simple request was not asked for them) | 0 | 11 of 21 |
+| Gaps and clashes inside the skill, such as a deposit asked of people who are told "the first time is on us" | 4 fixed | None, apart from the one above |
+| New claims without support | 0 | 1 |
+| Things still wrong at the end | 7 | 8 |
 | Searches made and pages opened | 0 | 34 |
 | Time | 1 minute | 4 minutes |
 
+The judge preferred the result with Says Who because of the first two rows, two serious mistakes. It was not a clean win. Says Who looks outside the skill, so it missed the clashes inside it, and the simple request found them. Its correction on deposits also leaves the decision to a noisy count, and does not warn about it. The judge's advice was to combine the two, and it is mine as well: **ask for an ordinary review too.**
+
+The judge also reopened five of the sources. Four said what the table claims, and the fifth could not be opened.
+
 About the effect of reminders, the simple request ended like this: the figure "matches what I know of the research, but I didn't look it up". That sentence explains why this skill exists.
 
-The judge picked five sources. Four said what the table claims, and the fifth could not be opened. It also found something that Says Who had missed: for example, the skill asks new clients for a deposit and tells them that "the first time is on us", without saying what happens to the deposit. Says Who looks outside the skill, so it can overlook a clash inside it. For that, ask for an ordinary review as well.
-
-You do not have to take my word for it: [what each chat answered and the judge's report](examples/appointment-no-shows/comparison) are in the example, untouched.
+[What each chat answered, the judge's full report and the list of checks](examples/appointment-no-shows/comparison) are in the example, as they came out.
 
 ### Before this, on other skills
 
-The method was first tried inside a private skill that I use to maintain mine, with the cases and the right answers written beforehand. On my Amazon ads skill, where I already knew of 11 wrong rules, it corrected 9 of them, against 6 without the method. On two short skills with one planted mistake each, both versions corrected the mistake, but only the one with the method brought outside evidence for both. On a longer skill with eight planted mistakes they finished level, eight each, but that one I judged myself, knowing which was which. A healthy skill came out no worse with either.
+I first compared results with and without the method on five other skills. On my own for Amazon ads, where I already knew of 11 wrong rules, it corrected 9, against 6 without. On the other four, written for the test, the two came out level or nearly so: a strong model already finds many mistakes by itself. One of those four I judged myself, knowing which version was which. Each test ran once per version, and a gap like 9 against 6 would come up about one time in three even between two equally good versions. So these numbers cannot tell you how much the method adds. What you do get is the evidence for each rule, and you can check that yourself.
 
-So a strong model already catches many mistakes by itself, and these numbers are too small to say how much the method adds. Every case ran once per version. A gap like 9 against 6 would come up about one time in three even between two equally good versions. What it does leave you is the proof, so you can check it yourself.
-
-All these tests ran on Claude Code. In Codex and OpenCode I checked that the skill is found once installed, not how well it works.
+All the tests ran on Claude Code. In Codex and OpenCode I checked that the skill is found once installed, not how well it works.
 
 ## Install it and try it
 
-**If you do not use a terminal.** On this page press the green *Code* button, then *Download ZIP*, and open the file you downloaded. Then open your agent in the folder of a project and write:
+**If you do not use a terminal.**
 
-> Install the skill you find in Downloads/says-who-main/skills/says-who in this project.
+1. On this page press the green *Code* button, then *Download ZIP*.
+2. Extract the file: double-click it on a Mac, right-click and *Extract all* on Windows. You get a folder called `says-who-main`.
+3. Open your agent on the folder of a project. Most agents ask you to choose a folder when you start a new chat, and to try things out an empty one is fine.
+4. Write this, with the place where you put the folder:
 
-To try it on the example, add: "and install Downloads/says-who-main/examples/appointment-no-shows/before as a skill called appointment-no-shows".
+> In Downloads there is a folder called says-who-main. Install the skill skills/says-who in this project. Then install examples/appointment-no-shows/before as well, with the name appointment-no-shows.
+
+The second skill is the one in the example, so that you have something to try it on. If you have your own, leave it out. To see whether it worked, open a new chat in the same folder and ask "which skills do you have in this project?".
 
 **If you use a terminal.** These lines are for Claude Code, from the folder of your project. The last one brings in the example skill, and you can skip it if you have your own:
 
@@ -156,24 +161,19 @@ The other agents work in the same way, with a different folder:
 
 > Use says-who on my appointment-no-shows skill.
 
-**What it needs.** Web access to look for sources, and Python 3 for the script. Without the web it still does the calculations and marks the rest as not checked. Without Python the agent fills in the table by hand.
+**What it needs.** Web access to look for sources, and Python 3 for the small program. Without the web it still does the calculations and marks the rest as not checked. Without Python the agent fills in the table by hand.
 
 **What happens to your skill.** It is corrected where it is. The agent is told to keep a copy of the original first, but if the skill matters to you, copy its folder yourself before you start.
 
-**What it costs.** Agents count what they read and write in *tokens*, which are pieces of words, and your plan or your bill depends on how many you use. The example took about 94,000 of them, against 22,000 for the simple request. At the prices for paying by use, that was about 1.30 dollars against 0.30. With a subscription you pay nothing more, but it counts towards your limits. A longer skill costs more, so keep it for skills that decide something, not for one that renames files.
-
-## How to tell whether a skill works
-
-Correct rules are half of the job. The other half is finding out whether the skill does its work, and three questions are enough to start. Does it open when it should, and only then? Does it find a mistake you planted, and stay quiet when there is none? Is the result any different from what the same model does without it?
-
-The short guide in [testing-a-skill.md](skills/says-who/references/testing-a-skill.md) explains how to try all three without fooling yourself, from the cheapest to the most expensive.
+**What it costs.** Agents count what they read and write in *tokens*, which are pieces of words, and your plan or your bill depends on how many you use. The example took about 94,000 of them, against 22,000 for the simple request. At pay-as-you-go prices, that was about 1.30 dollars against 0.30. With a subscription you pay nothing more, but it counts towards your limits. A longer skill costs more, so keep it for skills that decide something, not for one that renames files.
 
 ## Limits
 
 - **It reduces unsupported rules, it does not certify a skill.** A source can be wrong, old, or about a different case, and the agent can misread it. That is why you get the table: open the links that matter to you.
-- **The script checks that a proof is there, not that it is true.**
-- **It can bring in unsupported claims of its own.** On the Amazon ads skill it let in four, against two without the method. That is why the script now lists the numbers a correction brings in.
+- **The program checks that a proof is there, not that it is true.**
+- **It can bring in unsupported claims of its own.** On the Amazon ads skill it let in four, against two without the method. That is why the program now shows the new numbers in the changed lines.
 - **Plenty of rules have no good data behind them.** In that case the honest answer is "this is an assumption, and here is how to check it", and the rule stays.
+- **Correct rules do not make a skill good.** One study found that skills help mostly by giving a good procedure, and only rarely by adding facts ([Demystifying Agent Skills, 2026](https://arxiv.org/abs/2608.14036)). To find out whether yours does its job there is a short guide, [Testing a skill](skills/says-who/references/testing-a-skill.md): does it open when it should, does it find a mistake you planted, does the result change without it?
 - **For law, health and money, a table is not a professional.** The skill says which points need one.
 
 ## Close relatives
