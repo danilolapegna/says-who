@@ -18,7 +18,7 @@ Says Who ("chi lo dice?") è una skill che migliora le altre skill. Elenca le re
 
 Lavora sulle skill che hai già. Se non ne hai ancora nessuna, puoi [provarla su quella dell'esempio](#come-si-installa-e-si-prova).
 
-Says Who fa parte del mio lavoro di ricerca al [DL Frontier Lab](https://danilolapegna.com/lab).
+Says Who fa parte del mio lavoro di ricerca al [DL Frontier Lab](https://delightfulailabs.com/lab).
 
 [English](README.md) · [Come si installa e si prova](#come-si-installa-e-si-prova) · [Un esempio completo](examples/appointment-no-shows)
 

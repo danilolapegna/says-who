@@ -18,7 +18,7 @@ Says Who is a skill that improves other skills. It lists the rules a skill uses 
 
 It works on skills you already have. If you have none yet, you can [try it on the one in the example](#install-it-and-try-it).
 
-Says Who is part of my research at [DL Frontier Lab](https://danilolapegna.com/en/lab).
+Says Who is part of my research at [DL Frontier Lab](https://delightfulailabs.com/en/lab).
 
 [Italiano](README.it.md) · [Install it and try it](#install-it-and-try-it) · [See a complete example](examples/appointment-no-shows)
 
